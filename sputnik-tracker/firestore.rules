@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return signedIn() && profile().role == 'admin';
+    }
+
+    function isCounselor() {
+      return signedIn() && profile().role == 'counselor';
+    }
+
+    function ownsTeam(teamId) {
+      return isCounselor() && profile().teamId == teamId;
+    }
+
+    function ownsBrigade(brigadeId) {
+      return isCounselor() && profile().brigadeId == brigadeId;
+    }
+
+    match /users/{userId} {
+      allow read: if isAdmin()
+        || (signedIn() && userId == request.auth.uid)
+        || (isCounselor() && resource.data.brigadeId == profile().brigadeId);
+
+      allow create: if isAdmin()
+        || (signedIn()
+          && userId == request.auth.uid
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.role == 'counselor'
+          && request.resource.data.approved == false);
+
+      allow update: if isAdmin()
+        || (signedIn()
+          && userId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['fullName', 'email', 'passwordChangedAt']));
+
+      allow delete: if isAdmin();
+    }
+
+    match /config/{configId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /seasons/{seasonId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /seasonArchive/{archiveId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /teams/{teamId} {
+      allow read: if isAdmin() || ownsTeam(teamId);
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /children/{childId} {
+      allow read: if isAdmin() || ownsTeam(resource.data.teamId);
+      allow create: if isAdmin() || ownsTeam(request.resource.data.teamId);
+      allow update: if isAdmin() || (
+        ownsTeam(resource.data.teamId)
+        && request.resource.data.teamId == resource.data.teamId
+      );
+      allow delete: if isAdmin() || ownsTeam(resource.data.teamId);
+    }
+
+    match /attendance/{attendanceId} {
+      allow read: if isAdmin() || ownsTeam(resource.data.teamId);
+      allow create: if isAdmin() || ownsTeam(request.resource.data.teamId);
+      allow update: if isAdmin() || ownsTeam(resource.data.teamId);
+      allow delete: if isAdmin() || ownsTeam(resource.data.teamId);
+    }
+
+    match /fixedBlocks/{blockId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /dayPlans/{planId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.isPublished == true);
+      allow write: if isAdmin();
+    }
+
+    match /dayPlanDrafts/{planId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /events/{eventId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /eventSubmissions/{submissionId} {
+      allow read: if isAdmin() || (isCounselor() && resource.data.teamId == profile().teamId);
+      allow create: if isCounselor() && request.resource.data.teamId == profile().teamId;
+      allow update: if isAdmin() || (
+        isCounselor() && resource.data.teamId == profile().teamId
+        && request.resource.data.teamId == resource.data.teamId
+      );
+      allow delete: if isAdmin() || (isCounselor() && resource.data.teamId == profile().teamId);
+    }
+
+    match /nightDuties/{dutyId} {
+      allow read: if isAdmin() || ownsBrigade(resource.data.brigadeId);
+      allow create: if isCounselor() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin() || (isCounselor() && resource.data.userId == request.auth.uid);
+      allow delete: if isAdmin() || (isCounselor() && resource.data.userId == request.auth.uid);
+    }
+
+    match /daysOff/{dayOffId} {
+      allow read: if isAdmin() || ownsBrigade(resource.data.brigadeId);
+      allow create: if isCounselor() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin() || (isCounselor() && resource.data.userId == request.auth.uid);
+      allow delete: if isAdmin() || (isCounselor() && resource.data.userId == request.auth.uid);
+    }
+
+    match /stageEvents/{eventId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /stageSlots/{slotId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /stageBookings/{bookingId} {
+      allow read: if isAdmin() || (isCounselor() && resource.data.userId == request.auth.uid);
+      allow create: if isCounselor() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin() || (isCounselor() && resource.data.userId == request.auth.uid);
+      allow delete: if isAdmin() || (isCounselor() && resource.data.userId == request.auth.uid);
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -109,28 +109,69 @@ const firebaseConfig = {
 
 Все остальные аккаунты администрации создаются уже через интерфейс приложения.
 
-## Шаг 8 — Сборка и деплой
+## Шаг 8 — Переменные окружения
 
-### Локальный запуск (для теста):
+Конфигурация Firebase не хранится в исходном коде. Перед локальным запуском создайте файл `.env.local` на основе `.env.example` и заполните значения из Firebase Console:
+
 ```bash
-npm install
+cp .env.example .env.local
+```
+
+`.env.local` не должен попадать в Git.
+
+## Шаг 9 — Локальный запуск
+
+```bash
+npm ci
 npm run dev
 ```
 
-### Деплой на Firebase Hosting:
+Проверка production-сборки:
+
 ```bash
-npm install -g firebase-tools
-firebase login
-firebase init hosting
-# Выберите проект, укажите папку dist, SPA: yes
 npm run build
-firebase deploy
+npm run preview
 ```
 
-### Деплой на Vercel (проще):
-1. Загрузите папку проекта на GitHub
-2. Зайдите на vercel.com, подключите репозиторий
-3. Vercel автоматически соберёт и задеплоит
+## Шаг 10 — Деплой на Timeweb VPS через Docker
+
+Репозиторий содержит `Dockerfile`, `docker-compose.yml` и конфигурацию Nginx с fallback на `index.html` для React Router.
+
+На сервере:
+
+```bash
+sudo apt update
+sudo apt install -y git docker.io docker-compose-plugin
+sudo systemctl enable --now docker
+sudo mkdir -p /opt/sputnik-tracker
+sudo chown "$USER":"$USER" /opt/sputnik-tracker
+cd /opt/sputnik-tracker
+git clone https://github.com/evvazzr13/sputnik_tracker.git .
+cd sputnik-tracker
+cp .env.example .env
+nano .env
+```
+
+В `.env` задайте переменные `VITE_FIREBASE_*`. Затем соберите и запустите контейнер:
+
+```bash
+docker compose up -d --build
+```
+
+Приложение будет доступно на порту 80. Для домена рекомендуется поставить перед контейнером HTTPS reverse proxy (например, Caddy или Nginx на хосте) и добавить домен в Firebase Authentication → Authorized domains.
+
+### Важно для production
+
+- не используйте Firestore Test Mode;
+- опубликуйте проверенные правила из `firestore.rules`;
+- ограничьте Firebase API key по доменам и нужным API;
+- настройте HTTPS;
+- не передавайте `.env` и SSH-ключи в чат или Git;
+- после первой настройки создайте резервную копию Firestore.
+
+### Альтернативы
+
+Проект также можно задеплоить через Firebase Hosting или Vercel, но для выбранного Timeweb VPS основной сценарий — Docker + Nginx.
 
 ---
 

@@ -77,7 +77,9 @@ export default function TeamPage() {
   }
 
   async function setHealthStatus(childId, healthStatus) {
-    const update = { healthStatus, healthType: healthStatus === 'none' ? null : undefined }
+    const update = healthStatus === 'none'
+      ? { healthStatus, healthType: null }
+      : { healthStatus }
     await updateDoc(doc(db, 'children', childId), update)
     setChildren(prev => prev.map(c => c.id === childId ? { ...c, healthStatus, healthType: healthStatus === 'none' ? null : c.healthType } : c))
     if (healthStatus === 'none') setEditingHealth(null)

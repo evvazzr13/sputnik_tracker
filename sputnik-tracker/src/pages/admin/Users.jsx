@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import {
-  collection, getDocs, addDoc, updateDoc, deleteDoc,
-  doc, query, orderBy, where, serverTimestamp
+  collection, getDocs, setDoc,
+  doc, query, orderBy, serverTimestamp
 } from 'firebase/firestore'
-import { createUserWithEmailAndPassword } from 'firebase/auth'
-import { db, auth } from '../../firebase/config'
+import { db, createUserWithoutSwitchingSession } from '../../firebase/config'
 import { Plus, Trash2, Shield, UserCircle } from 'lucide-react'
 
 const ADMIN_ROLES = [
@@ -41,8 +40,8 @@ export default function AdminUsers() {
     setError('')
     setSaving(true)
     try {
-      const cred = await createUserWithEmailAndPassword(auth, form.email, form.password)
-      await addDoc(collection(db, 'users'), {
+      const cred = await createUserWithoutSwitchingSession(form.email, form.password)
+      await setDoc(doc(db, 'users', cred.user.uid), {
         uid: cred.user.uid,
         email: form.email,
         fullName: form.fullName,
@@ -50,8 +49,6 @@ export default function AdminUsers() {
         adminRole: form.adminRole,
         createdAt: serverTimestamp(),
       })
-      // Re-sign in current admin is complex without server SDK
-      // So we just add to Firestore; current session remains
       setForm({ fullName: '', email: '', password: '', adminRole: 'senior_counselor' })
       setShowForm(false)
       loadUsers()
