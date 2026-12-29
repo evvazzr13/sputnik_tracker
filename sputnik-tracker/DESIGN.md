@@ -1,13 +1,15 @@
 ---
 colors:
-  primary: '#3B728E'
-  primaryDeep: '#2F5E78'
-  ground: '#F4FBFE'
+  primary: '#253A82'
+  primaryDeep: '#1B2B65'
+  ground: '#F7F8FC'
   surface: '#FFFFFF'
-  mint: '#E0F5EF'
-  sky: '#D9EFFA'
-  signal: '#F3D37E'
-  danger: '#E87768'
+  mint: '#E3FC87'
+  sky: '#C0E0FF'
+  signal: '#FFB2F7'
+  electricBlue: '#88A2FF'
+  violet: '#AB9DFF'
+  danger: '#FFB2F7'
 typography:
   body: 'Trebuchet MS, ui-rounded, ui-sans-serif, system-ui, sans-serif'
   heading: 'Trebuchet MS, ui-rounded, ui-sans-serif, system-ui, sans-serif'
@@ -37,7 +39,7 @@ components:
 
 ## Colors
 
-Use a very light blue ground for the application shell and white surfaces for work areas. Blue-teal is the primary action and navigation color. Mint and sky tones separate calm information groups. Warm yellow marks attention and upcoming activity. Coral is reserved for destructive or critical states. Never rely on color alone for attendance or status.
+Use a very light neutral ground for the application shell and white surfaces for work areas. Deep blue is the primary action and navigation color. Electric blue, light blue, mint, pink and soft violet are the accent family. Neon green marks positive activity and attention. Pink is reserved for errors, warnings or expressive highlights. Never rely on color alone for attendance or status.
 
 ## Typography
 

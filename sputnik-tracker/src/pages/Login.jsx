@@ -30,7 +30,7 @@ export default function Login() {
       <div className="pointer-events-none absolute -bottom-48 -left-24 h-96 w-96 rounded-full bg-[#d9effa] opacity-80 blur-3xl" />
       <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl items-center justify-center">
         <div className="grid w-full overflow-hidden rounded-[30px] border border-[#d4e8f0] bg-white shadow-[0_24px_70px_rgba(48,101,83,.12)] lg:grid-cols-[.9fr_1.1fr]">
-          <div className="relative hidden overflow-hidden bg-[#3b728e] p-10 text-white lg:flex lg:flex-col lg:justify-between">
+          <div className="relative hidden overflow-hidden bg-[#253A82] p-10 text-white lg:flex lg:flex-col lg:justify-between">
             <div className="absolute right-10 top-12 h-2 w-2 rounded-full bg-white/40" />
             <div className="absolute right-20 top-24 h-1.5 w-1.5 rounded-full bg-[#F3D37E]" />
             <div className="absolute bottom-24 left-12 h-2 w-2 rounded-full bg-white/30" />
@@ -58,7 +58,7 @@ export default function Login() {
               <button type="submit" className="btn-primary w-full py-3.5" disabled={loading}>{loading ? 'Входим...' : <>Войти в систему <ArrowRight className="h-4 w-4" /></>}</button>
             </form>
 
-            <p className="mt-7 border-t border-[#edf3f0] pt-6 text-center text-sm text-[#6c8492]">Нет аккаунта? <Link to="/register" className="font-bold text-[#3b728e] hover:underline">Зарегистрироваться</Link></p>
+            <p className="mt-7 border-t border-[#edf3f0] pt-6 text-center text-sm text-[#6c8492]">Нет аккаунта? <Link to="/register" className="font-bold text-[#253A82] hover:underline">Зарегистрироваться</Link></p>
           </div>
         </div>
       </div>
