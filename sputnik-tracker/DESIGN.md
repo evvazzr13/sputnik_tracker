@@ -55,7 +55,7 @@ Use a light border and a soft green-tinted shadow for work cards. Avoid hard off
 
 ## Shapes
 
-Cards use generous 16px rounding, login surfaces use 30px rounding, controls use 12px rounding, and status badges use full pills. The mascot is an inline SVG ribbon of rhythm: a folded blue form, a lime pulse line and a pink signal spark. It is abstract rather than childlike, with no face or planet.
+Cards use generous 16px rounding, login surfaces use 30px rounding, controls use 12px rounding, and status badges use full pills. The mascot is a static inline SVG character: a calm blue shift companion with a soft cap, friendly face, lime pulse scarf and pink signal badge. It has no orbit, planet or animation and appears only where orientation benefits from personality.
 
 ## Components
 
