@@ -89,27 +89,39 @@ export default function AdminDayPlan() {
     setFixedBlocks(prev => prev.filter(b => b.id !== id))
   }
 
-  const [newBrigadeGroup, setNewBrigadeGroup] = useState('all')
-  const [selectedEventId, setSelectedEventId] = useState('')
+  const [isEvent, setIsEvent] = useState(false)
 
-  function addDraftBlock() {
+  async function addDraftBlock() {
     if (!newDraft.time || !newDraft.title.trim()) return
-    setDraftBlocks(prev => [...prev, { id: Date.now().toString(), time: newDraft.time, title: newDraft.title.trim(), brigadeGroup: newBrigadeGroup }].sort((a, b) => a.time.localeCompare(b.time)))
-    setNewDraft({ time: '', title: '' })
-  }
+    const title = newDraft.title.trim()
+    let eventId = null
 
-  function addEventBlock() {
-    if (!selectedEventId || !newDraft.time) return
-    const event = events.find(e => e.id === selectedEventId)
-    if (!event) return
+    if (isEvent) {
+      const existing = events.find(e => e.name?.trim().toLowerCase() === title.toLowerCase() && (e.brigadeGroup || 'all') === newBrigadeGroup)
+      if (existing) {
+        eventId = existing.id
+      } else {
+        const eventRef = await addDoc(collection(db, 'events'), {
+          name: title,
+          description: '',
+          brigadeGroup: newBrigadeGroup || 'all',
+          createdAt: serverTimestamp(),
+          createdBy: userProfile.uid,
+          source: 'day-plan',
+          planDate: tomorrow,
+          planTime: newDraft.time,
+        })
+        eventId = eventRef.id
+        setEvents(prev => [{ id: eventId, name: title, brigadeGroup: newBrigadeGroup, planDate: tomorrow, planTime: newDraft.time }, ...prev])
+      }
+    }
+
     setDraftBlocks(prev => [...prev, {
-      id: Date.now().toString(),
-      time: newDraft.time,
-      title: event.name,
-      eventId: selectedEventId,
-      brigadeGroup: newBrigadeGroup,
+      id: Date.now().toString(), time: newDraft.time, title,
+      brigadeGroup: newBrigadeGroup, ...(eventId ? { eventId } : {}),
     }].sort((a, b) => a.time.localeCompare(b.time)))
-    setSelectedEventId('')
+    setNewDraft({ time: '', title: '' })
+    setIsEvent(false)
   }
 
   function removeDraftBlock(id) {
@@ -251,39 +263,10 @@ export default function AdminDayPlan() {
                   placeholder="Название события" onKeyDown={e => e.key === 'Enter' && addDraftBlock()} />
                 <button onClick={addDraftBlock} disabled={!newDraft.time || !newDraft.title.trim()} className="btn-primary px-3 flex-shrink-0"><Plus className="w-4 h-4" /></button>
               </div>
-
-              {events.length > 0 && (
-                <div className="border-t border-gray-100 pt-3">
-                  <div className="text-sm font-medium text-gray-600 mb-2">Добавить мероприятие в план:</div>
-                  <div className="flex gap-2 flex-wrap">
-                    <input
-                      type="time"
-                      className="input w-28 flex-shrink-0"
-                      value={newDraft.time}
-                      onChange={e => setNewDraft(p => ({ ...p, time: e.target.value }))}
-                    />
-                    <select
-                      className="input flex-1 min-w-0"
-                      value={selectedEventId}
-                      onChange={e => setSelectedEventId(e.target.value)}
-                    >
-                      <option value="">— Выбрать мероприятие —</option>
-                      {events.map(ev => <option key={ev.id} value={ev.id}>{ev.name}</option>)}
-                    </select>
-                    <button
-                      onClick={addEventBlock}
-                      disabled={!selectedEventId || !newDraft.time}
-                      className="btn-primary px-3 flex-shrink-0"
-                      title="Добавить мероприятие в план"
-                    >
-                      <Plus className="w-4 h-4" />
-                    </button>
-                  </div>
-                  <div className="text-xs text-gray-400 mt-1">
-                    Дружина и время берутся из выбранных выше полей
-                  </div>
-                </div>
-              )}
+              <label className="flex items-start gap-3 rounded-xl border border-[#E3FC87] bg-[#FBFEEA] px-3 py-2.5 text-sm text-gray-700">
+                <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#253A82]" checked={isEvent} onChange={e => setIsEvent(e.target.checked)} />
+                <span><strong>Это мероприятие</strong><span className="block text-xs text-gray-500">Событие появится на вкладке «Мероприятия», а вожатые смогут подать название номера своей команды.</span></span>
+              </label>
 
               {draftBlocks.length === 0 ? (
                 <div className="text-center py-4 text-gray-400 text-sm border border-dashed border-gray-200 rounded-lg">Добавьте события выше</div>

@@ -21,7 +21,7 @@ export default function TeamPage() {
   const [attendance, setAttendance] = useState({})
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
-  const [newChildName, setNewChildName] = useState('')
+  const [newChild, setNewChild] = useState({ lastName: '', firstName: '', middleName: '', parentPhone: '', healthStatus: '', healthType: '', healthNotes: '' })
   const [addingChild, setAddingChild] = useState(false)
   const [editingGender, setEditingGender] = useState(null)
   const [editingHealth, setEditingHealth] = useState(null)
@@ -50,16 +50,22 @@ export default function TeamPage() {
   useEffect(() => { loadData() }, [loadData])
 
   async function addChild() {
-    if (!newChildName.trim()) return
+    if (!newChild.lastName.trim() || !newChild.firstName.trim()) return
     setAddingChild(true)
+    const name = [newChild.lastName, newChild.firstName, newChild.middleName].map(v => v.trim()).filter(Boolean).join(' ')
+    const healthStatus = newChild.healthStatus || null
     try {
-      const ref = await addDoc(collection(db, 'children'), {
-        teamId, name: newChildName.trim(), gender: null,
-        healthStatus: null, healthType: null,
+      const data = {
+        teamId, name,
+        lastName: newChild.lastName.trim(), firstName: newChild.firstName.trim(), middleName: newChild.middleName.trim(),
+        parentPhone: newChild.parentPhone.trim(), gender: null,
+        healthStatus, healthType: healthStatus === 'has_issues' ? (newChild.healthType || null) : null,
+        healthNotes: healthStatus === 'has_issues' ? newChild.healthNotes.trim() : '',
         createdAt: serverTimestamp(), addedBy: userProfile.uid,
-      })
-      setChildren(prev => [...prev, { id: ref.id, teamId, name: newChildName.trim(), gender: null, healthStatus: null, healthType: null }].sort((a,b) => a.name.localeCompare(b.name)))
-      setNewChildName('')
+      }
+      const ref = await addDoc(collection(db, 'children'), data)
+      setChildren(prev => [...prev, { id: ref.id, ...data }].sort((a,b) => (a.name || '').localeCompare(b.name || '')))
+      setNewChild({ lastName: '', firstName: '', middleName: '', parentPhone: '', healthStatus: '', healthType: '', healthNotes: '' })
     } catch (err) { console.error(err) }
     finally { setAddingChild(false) }
   }
@@ -149,12 +155,16 @@ export default function TeamPage() {
           </button>
         </div>
 
-        <div className="flex gap-2 mb-4">
-          <input type="text" className="input" value={newChildName} onChange={e => setNewChildName(e.target.value)}
-            placeholder="ФИО ребёнка" onKeyDown={e => e.key === 'Enter' && addChild()} />
-          <button onClick={addChild} disabled={addingChild || !newChildName.trim()} className="btn-primary flex items-center gap-1 px-3 whitespace-nowrap">
-            <Plus className="w-4 h-4" /> Добавить
-          </button>
+        <div className="mb-4 grid gap-2 rounded-xl border border-gray-100 bg-gray-50/60 p-3 sm:grid-cols-2 lg:grid-cols-4">
+          <input type="text" className="input" value={newChild.lastName} onChange={e => setNewChild(p => ({ ...p, lastName: e.target.value }))} placeholder="Фамилия *" />
+          <input type="text" className="input" value={newChild.firstName} onChange={e => setNewChild(p => ({ ...p, firstName: e.target.value }))} placeholder="Имя *" />
+          <input type="text" className="input" value={newChild.middleName} onChange={e => setNewChild(p => ({ ...p, middleName: e.target.value }))} placeholder="Отчество" />
+          <input type="tel" className="input" value={newChild.parentPhone} onChange={e => setNewChild(p => ({ ...p, parentPhone: e.target.value }))} placeholder="Телефон родителя" />
+          <select className="input" value={newChild.healthStatus} onChange={e => setNewChild(p => ({ ...p, healthStatus: e.target.value, healthType: e.target.value === 'has_issues' ? p.healthType : '', healthNotes: e.target.value === 'has_issues' ? p.healthNotes : '' }))}>
+            <option value="">Здоровье: не указано</option><option value="none">Проблем нет</option><option value="has_issues">Есть особенности</option>
+          </select>
+          {newChild.healthStatus === 'has_issues' && <><select className="input" value={newChild.healthType} onChange={e => setNewChild(p => ({ ...p, healthType: e.target.value }))}><option value="">Тип особенности</option>{HEALTH_TYPES.map(h => <option key={h.value} value={h.value}>{h.label}</option>)}</select><input type="text" className="input sm:col-span-2" value={newChild.healthNotes} onChange={e => setNewChild(p => ({ ...p, healthNotes: e.target.value }))} placeholder="Короткая заметка о здоровье" /></>}
+          <button onClick={addChild} disabled={addingChild || !newChild.lastName.trim() || !newChild.firstName.trim()} className="btn-primary flex items-center justify-center gap-1 px-3 whitespace-nowrap sm:col-span-2 lg:col-span-1"><Plus className="w-4 h-4" /> {addingChild ? 'Добавляем...' : 'Добавить ребёнка'}</button>
         </div>
 
         {children.length === 0 ? (
@@ -165,6 +175,7 @@ export default function TeamPage() {
               <thead>
                 <tr className="border-b border-gray-200">
                   <th className="text-left pb-2 font-medium text-gray-600">ФИО</th>
+                  <th className="text-left pb-2 font-medium text-gray-600 w-36">Телефон родителя</th>
                   <th className="text-center pb-2 font-medium text-gray-600 w-20">Пол</th>
                   <th className="text-center pb-2 font-medium text-gray-600 w-32">Здоровье</th>
                   <th className="text-center pb-2 font-medium text-gray-600 w-24">Присутствие</th>
@@ -181,7 +192,8 @@ export default function TeamPage() {
 
                   return (
                     <tr key={child.id} className={isAbsent ? 'bg-red-50' : ''}>
-                      <td className="py-2.5 pr-2 font-medium">{child.name}</td>
+                      <td className="py-2.5 pr-2 font-medium" title={child.healthNotes || ''}>{child.name || [child.lastName, child.firstName, child.middleName].filter(Boolean).join(' ')}</td>
+                      <td className="py-2.5 pr-2 text-gray-500">{child.parentPhone || <span className="text-gray-300">—</span>}</td>
 
                       {/* Gender */}
                       <td className="py-2.5 text-center">
