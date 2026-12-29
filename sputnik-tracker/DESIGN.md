@@ -1,12 +1,12 @@
 ---
 colors:
-  primary: '#2F786E'
-  primaryDeep: '#225F57'
-  ground: '#F3FBF8'
+  primary: '#3B728E'
+  primaryDeep: '#2F5E78'
+  ground: '#F4FBFE'
   surface: '#FFFFFF'
-  mint: '#DDF4D6'
-  sky: '#D9F0EE'
-  signal: '#F3C969'
+  mint: '#E0F5EF'
+  sky: '#D9EFFA'
+  signal: '#F3D37E'
   danger: '#E87768'
 typography:
   body: 'Trebuchet MS, ui-rounded, ui-sans-serif, system-ui, sans-serif'
@@ -37,7 +37,7 @@ components:
 
 ## Colors
 
-Use a light mint ground for the application shell and white surfaces for work areas. Teal is the primary action and navigation color. Mint and sky tones separate calm information groups. Warm yellow marks attention and upcoming activity. Coral is reserved for destructive or critical states. Never rely on color alone for attendance or status.
+Use a very light blue ground for the application shell and white surfaces for work areas. Blue-teal is the primary action and navigation color. Mint and sky tones separate calm information groups. Warm yellow marks attention and upcoming activity. Coral is reserved for destructive or critical states. Never rely on color alone for attendance or status.
 
 ## Typography
 

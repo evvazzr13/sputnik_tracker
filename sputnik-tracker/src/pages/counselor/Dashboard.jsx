@@ -102,16 +102,16 @@ export default function CounselorDashboard() {
           <h1 className="mt-2 text-3xl font-extrabold tracking-[-.05em]">
             Добро пожаловать, {userProfile?.fullName?.split(' ')[1] || 'вожатый'}!
           </h1>
-          <p className="mt-2 text-sm text-[#6d8078]">
+          <p className="mt-2 text-sm text-[#6c8492]">
             Команда №{userProfile?.teamNumber}
-            {userProfile?.brigadeName && <span className="ml-1 text-[#8fa49b]">· {userProfile.brigadeName}</span>}
+            {userProfile?.brigadeName && <span className="ml-1 text-[#8ca5b3]">· {userProfile.brigadeName}</span>}
             {' '}· {todayLabel}
           </p>
         </div>
         <PulseMascot size="md" className="hidden sm:block" />
       </div>
       <div className="pulse-rhythm-line max-w-2xl" />
-      <div className="flex items-center gap-2 rounded-2xl border border-[#f2dfaa] bg-[#fff9e6] px-4 py-3 text-sm text-[#7d641d]"><AlertCircle className="h-4 w-4" /> Сначала закройте то, что требует внимания, затем переходите к плану дня.</div>
+      <div className="flex items-center gap-2 rounded-2xl border border-[#f1dfae] bg-[#fffaf0] px-4 py-3 text-sm text-[#7a6426]"><AlertCircle className="h-4 w-4" /> Сначала закройте то, что требует внимания, затем переходите к плану дня.</div>
 
 
       {/* Quick links */}

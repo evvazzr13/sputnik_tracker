@@ -4,19 +4,19 @@
 
 :root {
   font-family: "Trebuchet MS", ui-rounded, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #27362e;
-  background: #f3fbf8;
+  color: #263846;
+  background: #f4fbfe;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --pulse-ink: #27362e;
-  --pulse-muted: #6d8078;
-  --pulse-line: #d7e8e1;
+  --pulse-ink: #263846;
+  --pulse-muted: #6c8492;
+  --pulse-line: #d4e8f0;
   --pulse-surface: #ffffff;
-  --pulse-ground: #f3fbf8;
-  --pulse-mint: #ddf4d6;
-  --pulse-green: #2f786e;
-  --pulse-green-deep: #225f57;
-  --pulse-yellow: #f3c969;
+  --pulse-ground: #f4fbfe;
+  --pulse-mint: #e0f5ef;
+  --pulse-green: #3b728e;
+  --pulse-green-deep: #2f5e78;
+  --pulse-yellow: #f3d37e;
   --pulse-coral: #e87768;
   --pulse-shadow: 0 16px 42px rgba(48, 101, 83, 0.08);
 }
@@ -66,11 +66,11 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .pulse-mascot { display: inline-flex; align-items: center; justify-content: center; flex: none; }
-.pulse-mascot-orbit { transform-origin: 84px 84px; animation: pulse-orbit 12s linear infinite; }
-.pulse-mascot-wave { stroke-dasharray: 9 44; animation: pulse-wave 2.4s ease-in-out infinite; }
-@keyframes pulse-orbit { to { transform: rotate(360deg); } }
-@keyframes pulse-wave { 0%, 100% { stroke-dashoffset: 0; opacity: .7; } 50% { stroke-dashoffset: -32; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .pulse-mascot-orbit, .pulse-mascot-wave { animation: none; } }
+.pulse-mascot-wave { stroke-dasharray: 8 38; animation: pulse-wave 2.8s ease-in-out infinite; }
+.pulse-mascot-spark { transform-origin: 121px 43px; animation: pulse-spark 3.2s ease-in-out infinite; }
+@keyframes pulse-wave { 0%, 100% { stroke-dashoffset: 0; opacity: .65; } 50% { stroke-dashoffset: -28; opacity: 1; } }
+@keyframes pulse-spark { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.08); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pulse-mascot-wave, .pulse-mascot-spark { animation: none; } }
 
 .pulse-page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
 .pulse-eyebrow { color: var(--pulse-green-deep); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
