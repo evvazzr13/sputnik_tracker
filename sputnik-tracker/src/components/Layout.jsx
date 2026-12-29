@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { Home, Users, ClipboardList, Calendar, BarChart2, LogOut, Menu, X, Sparkles, Moon, Archive, Settings, Activity } from 'lucide-react'
-import PulseMascot from './PulseMascot'
 
 const ADMIN_ROLE_LABELS = {
   senior_counselor: 'Старший вожатый',
@@ -92,7 +91,7 @@ export default function Layout({ children }) {
         {menuOpen && (
           <div className="border-t border-[#d4e8f0] bg-white px-4 py-3 md:hidden">
             <div className="mb-2 flex items-center gap-3 border-b border-[#edf3f0] pb-3">
-              <PulseMascot size="sm" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E3FC87] text-sm font-extrabold text-[#253A82]">{userProfile?.fullName?.trim()?.[0] || 'П'}</div>
               <div><div className="text-sm font-bold">{userProfile?.fullName}</div><div className="text-xs text-[#7895a4]">{activeLabel}</div></div>
             </div>
             {links.map(({ to, label, icon: Icon }) => (
@@ -117,7 +116,7 @@ export default function Layout({ children }) {
             ))}
           </nav>
           <div className="mt-8 rounded-2xl border border-[#d4e8f0] bg-[#f7fcf9] p-4">
-            <PulseMascot size="sm" className="mb-2" />
+            <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#E3FC87] text-[#253A82]"><Activity className="h-4 w-4" /></div>
             <div className="text-xs font-bold text-[#263846]">Пульс смены</div>
             <p className="mt-1 text-[11px] leading-4 text-[#7895a4]">Все важные дела дня в одном ритме.</p>
           </div>

@@ -8,7 +8,6 @@ import { Clock, Calendar, CalendarDays, ChevronRight, Sparkles, ChevronLeft, Ale
 import { Link } from 'react-router-dom'
 import { DayInfoPreview } from '../admin/DayPlan'
 import { blockVisibleForBrigade, BRIGADE_GROUPS } from '../../utils/brigade'
-import PulseMascot from '../../components/PulseMascot'
 
 export default function CounselorDashboard() {
   const { userProfile } = useAuth()
@@ -108,7 +107,6 @@ export default function CounselorDashboard() {
             {' '}· {todayLabel}
           </p>
         </div>
-        <PulseMascot size="md" className="hidden sm:block" />
       </div>
       <div className="pulse-rhythm-line max-w-2xl" />
       <div className="flex items-center gap-2 rounded-2xl border border-[#f1dfae] bg-[#fffaf0] px-4 py-3 text-sm text-[#7a6426]"><AlertCircle className="h-4 w-4" /> Сначала закройте то, что требует внимания, затем переходите к плану дня.</div>

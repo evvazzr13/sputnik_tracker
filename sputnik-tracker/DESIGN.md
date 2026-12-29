@@ -55,7 +55,7 @@ Use a light border and a soft green-tinted shadow for work cards. Avoid hard off
 
 ## Shapes
 
-Cards use generous 16px rounding, login surfaces use 30px rounding, controls use 12px rounding, and status badges use full pills. The mascot is a static inline SVG character: a calm blue shift companion with a soft cap, friendly face, lime pulse scarf and pink signal badge. It has no orbit, planet or animation and appears only where orientation benefits from personality.
+Cards use generous 16px rounding, login surfaces use 30px rounding, controls use 12px rounding, and status badges use full pills. There is no mascot in the product UI. Use the Activity icon and the Pulse color mark for brand presence without adding a character or decorative animation.
 
 ## Components
 
@@ -65,7 +65,7 @@ Buttons, inputs, cards, badges, tables, navigation links and empty states use th
 
 - Do keep the primary action visible beside the result it changes.
 - Do show today's rhythm and attention states near the top of role dashboards.
-- Do use the mascot in login, empty states and guidance, not inside every card.
+- Do use the Activity icon and Pulse color mark in login, empty states and guidance.
 - Do preserve the existing route and role model.
 - Don't use decorative gradients as the main interaction.
 - Don't make the interface look like a children's game or a medical monitor.
