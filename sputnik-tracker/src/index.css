@@ -67,9 +67,9 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .pulse-mascot { display: inline-flex; align-items: center; justify-content: center; flex: none; }
 .pulse-mascot-wave { stroke-dasharray: 8 38; animation: pulse-wave 2.8s ease-in-out infinite; }
-.pulse-mascot-spark { transform-origin: 121px 43px; animation: pulse-spark 3.2s ease-in-out infinite; }
-@keyframes pulse-wave { 0%, 100% { stroke-dashoffset: 0; opacity: .65; } 50% { stroke-dashoffset: -28; opacity: 1; } }
-@keyframes pulse-spark { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.08); opacity: 1; } }
+.pulse-mascot-spark { transform-origin: 124px 49px; animation: pulse-spark 3.2s ease-in-out infinite; }
+@keyframes pulse-wave { 0%, 100% { stroke-dashoffset: 0; opacity: .7; } 50% { stroke-dashoffset: -28; opacity: 1; } }
+@keyframes pulse-spark { 0%, 100% { transform: scale(1) rotate(0deg); opacity: .85; } 50% { transform: scale(1.08) rotate(8deg); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pulse-mascot-wave, .pulse-mascot-spark { animation: none; } }
 
 .pulse-page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
