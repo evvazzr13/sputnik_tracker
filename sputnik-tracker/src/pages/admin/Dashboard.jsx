@@ -4,7 +4,7 @@ import { db } from '../../firebase/config'
 import { useSeason } from '../../contexts/SeasonContext'
 import { format } from 'date-fns'
 import { ru } from 'date-fns/locale'
-import { Users, UserCheck, UserX, BarChart2, Moon, AlertCircle } from 'lucide-react'
+import { Users, UserCheck, UserX, BarChart2, Moon, AlertCircle, Activity } from 'lucide-react'
 import { BRIGADES, getBrigadeColor } from '../../utils/brigade'
 import { Link } from 'react-router-dom'
 
@@ -59,7 +59,7 @@ export default function AdminDashboard() {
 
   if (!activeSeason) return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Панель администратора</h1>
+      <div className="pulse-eyebrow">Пульс смены</div><h1 className="mt-2 text-3xl font-extrabold tracking-[-.05em]">Панель администратора</h1>
       <div className="card flex items-center gap-4 py-6">
         <AlertCircle className="w-10 h-10 text-yellow-500 flex-shrink-0" />
         <div>
@@ -72,9 +72,19 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Сводка — {todayLabel}</h1>
-        <p className="text-gray-500 mt-1">Смена №{activeSeason.number} · {activeSeason.startDate} — {activeSeason.endDate}</p>
+      <div className="pulse-page-heading">
+        <div>
+          <div className="pulse-eyebrow">Пульс смены</div>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-[-.05em]">Состояние текущей смены</h1>
+          <p className="mt-2 text-sm text-[#6d8078]">{todayLabel} · Смена №{activeSeason.number} · {activeSeason.startDate} — {activeSeason.endDate}</p>
+        </div>
+        <div className="hidden items-center gap-2 rounded-full bg-[#ddf4d6] px-3 py-2 text-xs font-bold text-[#2f786e] sm:flex"><Activity className="h-4 w-4" /> Смена активна</div>
+      </div>
+      <div className="pulse-rhythm-line" />
+      <div className="grid gap-3 md:grid-cols-3">
+        <div className="rounded-2xl border border-[#f2dfaa] bg-[#fff9e6] px-4 py-3"><div className="text-xs font-extrabold uppercase tracking-[.12em] text-[#927328]">Требует внимания</div><div className="mt-1 text-sm font-semibold text-[#6d5416]">Проверьте посещаемость и дежурства на сегодня</div></div>
+        <div className="rounded-2xl border border-[#cde9e2] bg-[#effaf6] px-4 py-3"><div className="text-xs font-extrabold uppercase tracking-[.12em] text-[#438879]">Сегодняшний ритм</div><div className="mt-1 text-sm font-semibold text-[#35695e]">Планы, события и обязанности смены</div></div>
+        <div className="rounded-2xl border border-[#d6e5f1] bg-[#f0f7fc] px-4 py-3"><div className="text-xs font-extrabold uppercase tracking-[.12em] text-[#4c789d]">Сводка смены</div><div className="mt-1 text-sm font-semibold text-[#3e6688]">Команды и дети в одном обзоре</div></div>
       </div>
 
       {/* Stats */}
@@ -87,7 +97,7 @@ export default function AdminDashboard() {
 
       {/* Night duties today */}
       <div className="card">
-        <h2 className="font-semibold mb-3 flex items-center gap-2"><Moon className="w-5 h-5 text-indigo-600" /> Ночные дежурные сегодня</h2>
+        <h2 className="font-semibold mb-3 flex items-center gap-2"><Moon className="w-5 h-5 text-[#4b9d91]" /> Ночные дежурные сегодня</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {BRIGADES.map(brigade => {
             const brigDuties = todayDuties.filter(d => d.brigadeId === brigade.id)

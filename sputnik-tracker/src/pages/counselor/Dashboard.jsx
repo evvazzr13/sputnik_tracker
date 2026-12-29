@@ -4,10 +4,11 @@ import { db } from '../../firebase/config'
 import { useAuth } from '../../contexts/AuthContext'
 import { format, parseISO, addDays, subDays } from 'date-fns'
 import { ru } from 'date-fns/locale'
-import { Clock, Calendar, CalendarDays, ChevronRight, Sparkles, ChevronLeft } from 'lucide-react'
+import { Clock, Calendar, CalendarDays, ChevronRight, Sparkles, ChevronLeft, AlertCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { DayInfoPreview } from '../admin/DayPlan'
 import { blockVisibleForBrigade, BRIGADE_GROUPS } from '../../utils/brigade'
+import PulseMascot from '../../components/PulseMascot'
 
 export default function CounselorDashboard() {
   const { userProfile } = useAuth()
@@ -95,16 +96,23 @@ export default function CounselorDashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">
-          Добро пожаловать, {userProfile?.fullName?.split(' ')[1] || 'вожатый'}!
-        </h1>
-        <p className="text-gray-500 mt-1">
-          Команда №{userProfile?.teamNumber}
-          {userProfile?.brigadeName && <span className="ml-1 text-gray-400">· {userProfile.brigadeName}</span>}
-          {' '}· {todayLabel}
-        </p>
+      <div className="pulse-page-heading">
+        <div>
+          <div className="pulse-eyebrow">Сегодня в Пульсе</div>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-[-.05em]">
+            Добро пожаловать, {userProfile?.fullName?.split(' ')[1] || 'вожатый'}!
+          </h1>
+          <p className="mt-2 text-sm text-[#6d8078]">
+            Команда №{userProfile?.teamNumber}
+            {userProfile?.brigadeName && <span className="ml-1 text-[#8fa49b]">· {userProfile.brigadeName}</span>}
+            {' '}· {todayLabel}
+          </p>
+        </div>
+        <PulseMascot size="md" className="hidden sm:block" />
       </div>
+      <div className="pulse-rhythm-line max-w-2xl" />
+      <div className="flex items-center gap-2 rounded-2xl border border-[#f2dfaa] bg-[#fff9e6] px-4 py-3 text-sm text-[#7d641d]"><AlertCircle className="h-4 w-4" /> Сначала закройте то, что требует внимания, затем переходите к плану дня.</div>
+
 
       {/* Quick links */}
       <div className={`grid grid-cols-1 gap-4 ${hasEventInPlan ? 'sm:grid-cols-2' : 'sm:grid-cols-1 max-w-xs'}`}>

@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import PropTypes from 'prop-types'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
-import { Home, Users, ClipboardList, Calendar, BarChart2, LogOut, Menu, X, Star, Sparkles, Moon, Archive, Settings } from 'lucide-react'
+import { Home, Users, ClipboardList, Calendar, BarChart2, LogOut, Menu, X, Sparkles, Moon, Archive, Settings, Activity } from 'lucide-react'
+import PulseMascot from './PulseMascot'
 
 const ADMIN_ROLE_LABELS = {
   senior_counselor: 'Старший вожатый',
@@ -18,96 +20,132 @@ export default function Layout({ children }) {
   const isAdmin = userProfile?.role === 'admin'
 
   const counselorLinks = [
-    { to: '/counselor', label: 'Главная', icon: Home },
+    { to: '/counselor', label: 'Сегодня', icon: Home },
     { to: '/counselor/team', label: 'Моя команда', icon: Users },
     { to: '/counselor/events', label: 'Мероприятия', icon: Sparkles },
-    { to: '/counselor/duties', label: 'Запись', icon: Moon },
-    { to: '/counselor/schedule', label: 'История планов', icon: Calendar },
+    { to: '/counselor/duties', label: 'Дежурства', icon: Moon },
+    { to: '/counselor/schedule', label: 'Планы', icon: Calendar },
     { to: '/archive', label: 'Архив', icon: Archive },
   ]
 
   const adminLinks = [
-    { to: '/admin/control', label: 'Панель управления', icon: Settings },
-    { to: '/admin', label: 'Главная', icon: Home },
+    { to: '/admin', label: 'Сводка', icon: Home },
+    { to: '/admin/control', label: 'Смена', icon: Settings },
     { to: '/admin/teams', label: 'Команды', icon: Users },
     { to: '/admin/events', label: 'Мероприятия', icon: Sparkles },
     { to: '/admin/duties', label: 'Дежурства', icon: Moon },
-    { to: '/admin/reports', label: 'Отчёты', icon: BarChart2 },
     { to: '/admin/dayplan', label: 'План дня', icon: Calendar },
+    { to: '/admin/reports', label: 'Отчёты', icon: BarChart2 },
     { to: '/admin/users', label: 'Пользователи', icon: ClipboardList },
     { to: '/archive', label: 'Архив', icon: Archive },
   ]
 
   const links = isAdmin ? adminLinks : counselorLinks
+  const activeLabel = links.find(link => isActivePath(location.pathname, link.to))?.label || 'Пульс'
 
   async function handleLogout() {
     await logout()
     navigate('/login')
   }
 
-  const isActive = (path) => {
-    if (path === '/admin' || path === '/counselor') return location.pathname === path
-    return location.pathname.startsWith(path)
-  }
-
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="bg-blue-700 text-white shadow-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Star className="w-5 h-5 text-yellow-300" />
-            <span className="font-bold text-lg tracking-wide">Спутник</span>
-          </div>
+    <div className="page-shell">
+      <header className="sticky top-0 z-50 border-b border-[#d7e8e1] bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex h-[68px] w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+          <Link to={isAdmin ? '/admin' : '/counselor'} className="flex items-center gap-2.5" aria-label="Пульс — на главную">
+            <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#ddf4d6] text-[#2f786e]">
+              <Activity className="h-5 w-5" strokeWidth={2.5} />
+            </div>
+            <div className="leading-tight">
+              <div className="text-[17px] font-extrabold tracking-[-.03em] text-[#27362e]">Пульс</div>
+              <div className="hidden text-[10px] font-bold uppercase tracking-[.16em] text-[#7b9589] sm:block">ритм смены</div>
+            </div>
+          </Link>
 
-          <nav className="hidden lg:flex items-center gap-0.5">
-            {links.map(({ to, label, icon: Icon }) => (
-              <Link key={to} to={to}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-colors
-                  ${isActive(to) ? 'bg-blue-800 text-white' : 'text-blue-100 hover:bg-blue-600'}`}>
-                <Icon className="w-4 h-4" />{label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden lg:block text-right">
-              <div className="text-sm font-medium">{userProfile?.fullName}</div>
-              <div className="text-xs text-blue-200">
-                {isAdmin ? ADMIN_ROLE_LABELS[userProfile?.adminRole] || 'Администратор' : `К.${userProfile?.teamNumber || '—'} · ${userProfile?.brigadeName || ''}`}
+          <div className="hidden items-center gap-2 md:flex">
+            <div className="flex items-center gap-2 rounded-full border border-[#d7e8e1] bg-[#f7fcf9] px-3 py-2 text-xs font-semibold text-[#527267]">
+              <span className="h-2 w-2 rounded-full bg-[#70bd74]" />
+              {isAdmin ? 'Администрация' : `Команда №${userProfile?.teamNumber || '—'}`}
+            </div>
+            <div className="h-7 w-px bg-[#d7e8e1]" />
+            <div className="flex items-center gap-2 rounded-xl px-2 py-1.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f3c969] text-xs font-extrabold text-[#6c5416]">
+                {userProfile?.fullName?.trim()?.[0] || 'П'}
+              </div>
+              <div className="hidden text-left lg:block">
+                <div className="max-w-[160px] truncate text-xs font-bold text-[#27362e]">{userProfile?.fullName || 'Пользователь'}</div>
+                <div className="text-[11px] text-[#7b9589]">{isAdmin ? ADMIN_ROLE_LABELS[userProfile?.adminRole] || 'Администратор' : userProfile?.brigadeName || 'Вожатый'}</div>
               </div>
             </div>
-            <button onClick={handleLogout} className="p-1.5 rounded-lg hover:bg-blue-600 transition-colors" title="Выйти">
-              <LogOut className="w-5 h-5" />
-            </button>
-            <button className="lg:hidden p-1.5 rounded-lg hover:bg-blue-600" onClick={() => setMenuOpen(!menuOpen)}>
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <button onClick={handleLogout} className="rounded-xl p-2 text-[#6d8078] transition-colors hover:bg-[#ffebe8] hover:text-[#a9473d]" title="Выйти" aria-label="Выйти">
+              <LogOut className="h-4 w-4" />
             </button>
           </div>
+
+          <button className="rounded-xl p-2 text-[#527267] hover:bg-[#eef8f3] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Открыть меню">
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
 
+        <div className="pulse-rhythm-line mx-4 sm:mx-6 lg:mx-10" />
+
         {menuOpen && (
-          <div className="lg:hidden bg-blue-800 px-4 pb-3">
-            <div className="text-sm text-blue-200 py-2 border-b border-blue-700 mb-2">
-              {userProfile?.fullName} · {isAdmin ? ADMIN_ROLE_LABELS[userProfile?.adminRole] || 'Администратор' : `К.${userProfile?.teamNumber || '—'} · ${userProfile?.brigadeName || ''}`}
+          <div className="border-t border-[#d7e8e1] bg-white px-4 py-3 md:hidden">
+            <div className="mb-2 flex items-center gap-3 border-b border-[#edf3f0] pb-3">
+              <PulseMascot size="sm" />
+              <div><div className="text-sm font-bold">{userProfile?.fullName}</div><div className="text-xs text-[#7b9589]">{activeLabel}</div></div>
             </div>
             {links.map(({ to, label, icon: Icon }) => (
-              <Link key={to} to={to} onClick={() => setMenuOpen(false)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium mb-1 transition-colors
-                  ${isActive(to) ? 'bg-blue-900 text-white' : 'text-blue-100 hover:bg-blue-700'}`}>
-                <Icon className="w-4 h-4" />{label}
+              <Link key={to} to={to} onClick={() => setMenuOpen(false)} className={`mb-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold ${isActivePath(location.pathname, to) ? 'bg-[#ddf4d6] text-[#2f786e]' : 'text-[#527267] hover:bg-[#f3fbf8]'}`}>
+                <Icon className="h-4 w-4" />{label}
               </Link>
             ))}
+            <button onClick={handleLogout} className="mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#a9473d] hover:bg-[#ffebe8]"><LogOut className="h-4 w-4" />Выйти</button>
           </div>
         )}
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
-        {children}
-      </main>
+      <div className="mx-auto flex w-full max-w-[1440px]">
+        <aside className="hidden w-[228px] shrink-0 border-r border-[#d7e8e1] px-4 py-6 lg:block">
+          <div className="mb-5 px-3 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#91a79d]">Разделы</div>
+          <nav className="space-y-1">
+            {links.map(({ to, label, icon: Icon }) => (
+              <Link key={to} to={to} className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${isActivePath(location.pathname, to) ? 'bg-[#ddf4d6] text-[#2f786e]' : 'text-[#688078] hover:bg-white hover:text-[#2f786e]'}`}>
+                <Icon className={`h-[18px] w-[18px] ${isActivePath(location.pathname, to) ? 'text-[#4b9d91]' : 'text-[#94aaa0] group-hover:text-[#4b9d91]'}`} />
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="mt-8 rounded-2xl border border-[#d7e8e1] bg-[#f7fcf9] p-4">
+            <PulseMascot size="sm" className="mb-2" />
+            <div className="text-xs font-bold text-[#27362e]">Пульс смены</div>
+            <p className="mt-1 text-[11px] leading-4 text-[#7b9589]">Все важные дела дня в одном ритме.</p>
+          </div>
+        </aside>
 
-      <footer className="text-center text-xs text-gray-400 py-3 border-t border-gray-200">
-        ДОЦ Спутник © {new Date().getFullYear()}
-      </footer>
+        <main className="page-content min-w-0 flex-1">{children}</main>
+      </div>
+
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#d7e8e1] bg-white/95 px-2 py-2 backdrop-blur-md lg:hidden">
+        <div className="mx-auto flex max-w-lg items-center justify-around">
+          {links.slice(0, 5).map(({ to, label, icon: Icon }) => (
+            <Link key={to} to={to} className={`flex min-w-[58px] flex-col items-center gap-1 rounded-xl px-2 py-1 text-[10px] font-bold ${isActivePath(location.pathname, to) ? 'bg-[#ddf4d6] text-[#2f786e]' : 'text-[#80958c]'}`}>
+              <Icon className="h-4 w-4" />{label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+
+      <footer className="hidden border-t border-[#d7e8e1] py-4 text-center text-[11px] text-[#8ba097] lg:block">Пульс · рабочий ритм смены · {new Date().getFullYear()}</footer>
     </div>
   )
+}
+
+function isActivePath(current, target) {
+  if (target === '/admin' || target === '/counselor') return current === target
+  return current.startsWith(target)
+}
+
+Layout.propTypes = {
+  children: PropTypes.node.isRequired,
 }
