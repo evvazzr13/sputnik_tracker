@@ -11,5 +11,5 @@ services:
         VITE_FIREBASE_MESSAGING_SENDER_ID: ${VITE_FIREBASE_MESSAGING_SENDER_ID}
         VITE_FIREBASE_APP_ID: ${VITE_FIREBASE_APP_ID}
     ports:
-      - "80:80"
+      - "127.0.0.1:3001:80"
     restart: unless-stopped
