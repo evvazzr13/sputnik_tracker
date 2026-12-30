@@ -75,38 +75,38 @@ export default function AdminEvents() {
     return BRIGADE_GROUPS.find(g => g.value === brigadeGroup)?.label || 'Все дружины'
   }
 
-  if (loading) return <div className="text-center py-16 text-gray-400">Загрузка...</div>
+  if (loading) return <div className="text-center py-15 text-gray-400">Загрузка...</div>
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Мероприятия</h1>
-        <button onClick={() => setShowForm(!showForm)} className="btn-primary flex items-center gap-2">
+        <button onClick={() => setShowForm(!showForm)} className="btn-primary flex items-center gap-3">
           <Plus className="w-4 h-4" /> Добавить
         </button>
       </div>
 
       {showForm && (
         <div className="card">
-          <h2 className="font-semibold mb-4">Новое мероприятие</h2>
-          <form onSubmit={createEvent} className="space-y-4 max-w-lg">
+          <h2 className="font-semibold mb-3">Новое мероприятие</h2>
+          <form onSubmit={createEvent} className="space-y-3 max-w-lg">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Название</label>
+              <label className="block text-sm font-medium text-gray-700 mb-3">Название</label>
               <input type="text" className="input" required value={form.name}
                 onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Вечерний концерт" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Описание</label>
+              <label className="block text-sm font-medium text-gray-700 mb-3">Описание</label>
               <textarea className="input" rows={2} value={form.description}
                 onChange={e => setForm(f => ({ ...f, description: e.target.value }))} placeholder="Требования к номерам..." />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Для какой дружины</label>
+              <label className="block text-sm font-medium text-gray-700 mb-3">Для какой дружины</label>
               <select className="input" value={form.brigadeGroup} onChange={e => setForm(f => ({ ...f, brigadeGroup: e.target.value }))}>
                 {BRIGADE_GROUPS.map(g => <option key={g.value} value={g.value}>{g.label}</option>)}
               </select>
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <button type="submit" disabled={saving} className="btn-primary">{saving ? 'Создаём...' : 'Создать'}</button>
               <button type="button" onClick={() => setShowForm(false)} className="btn-secondary">Отмена</button>
             </div>
@@ -116,7 +116,7 @@ export default function AdminEvents() {
 
       {events.length === 0 ? (
         <div className="card text-center py-12 text-gray-400">
-          <Star className="w-10 h-10 mx-auto mb-2 opacity-40" /><p>Нет мероприятий</p>
+          <Star className="w-10 h-10 mx-auto mb-3 opacity-40" /><p>Нет мероприятий</p>
         </div>
       ) : events.map(event => {
         const byBrigade = getEventSubmissionsByBrigade(event)
@@ -126,48 +126,48 @@ export default function AdminEvents() {
 
         return (
           <div key={event.id} className="card p-0 overflow-hidden">
-            <div className="px-6 py-4 flex items-center justify-between">
+            <div className="px-6 py-3 flex items-center justify-between">
               <button className="flex-1 text-left" onClick={() => setExpanded(isOpen ? null : event.id)}>
                 <div className="flex items-center gap-3">
                   <Star className="w-5 h-5 text-yellow-500 flex-shrink-0" />
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3">
                       <span className="font-semibold">{event.name}</span>
                       {bg !== 'all' && (
                         <span className="badge-yellow text-xs">{getBrigadeLabel(bg)}</span>
                       )}
                     </div>
-                    {event.description && <div className="text-sm text-gray-500 mt-0.5">{event.description}</div>}
+                    {event.description && <div className="text-sm text-gray-500 mt-3">{event.description}</div>}
                   </div>
                 </div>
               </button>
-              <div className="flex items-center gap-3 ml-4">
+              <div className="flex items-center gap-3 ml-3">
                 <span className="badge-blue text-xs">{totalSubs} заявок</span>
                 <button onClick={() => setExpanded(isOpen ? null : event.id)} className="text-gray-400">
                   {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
-                <button onClick={() => deleteEvent(event.id)} className="text-gray-300 hover:text-red-500 p-1">
+                <button onClick={() => deleteEvent(event.id)} className="text-gray-300 hover:text-red-500 p-3">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
             {isOpen && (
-              <div className="border-t border-gray-100 px-6 pb-5 pt-3">
+              <div className="border-t border-gray-100 px-6 pb-6 pt-3">
                 <h3 className="font-medium text-sm text-gray-600 mb-3">Номера команд по дружинам:</h3>
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {byBrigade.map(({ brigade, submissions: subs }) => {
                     const colors = getBrigadeColor(brigade.id)
                     return (
                       <div key={brigade.id}>
-                        <div className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold mb-2 ${colors.badge}`}>
+                        <div className={`inline-flex items-center px-3 py-3 rounded-full text-xs font-semibold mb-3 ${colors.badge}`}>
                           {brigade.name}
                         </div>
-                        <div className="space-y-1">
+                        <div className="space-y-3">
                           {brigade.teams.map(teamNum => {
                             const sub = subs.find(s => parseInt(s.teamNumber) === teamNum)
                             return (
-                              <div key={teamNum} className="flex items-center gap-3 text-sm py-0.5">
+                              <div key={teamNum} className="flex items-center gap-3 text-sm py-3">
                                 <span className="text-gray-500 w-24">Команда №{teamNum}</span>
                                 {sub ? (
                                   <span className="font-medium text-gray-800">{sub.performanceName}</span>

@@ -3,6 +3,7 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      spacing: { 15: '3.75rem' },
       colors: {
         primary: {
           50: '#eff6ff',

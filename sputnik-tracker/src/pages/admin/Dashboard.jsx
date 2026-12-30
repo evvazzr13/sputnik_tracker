@@ -59,12 +59,12 @@ export default function AdminDashboard() {
 
   if (!activeSeason) return (
     <div className="space-y-6">
-      <div className="pulse-eyebrow">Пульс смены</div><h1 className="mt-2 text-3xl font-extrabold tracking-[-.05em]">Панель администратора</h1>
-      <div className="card flex items-center gap-4 py-6">
+      <div className="pulse-eyebrow">Пульс смены</div><h1 className="mt-3 text-3xl font-extrabold tracking-[-.05em]">Панель администратора</h1>
+      <div className="card flex items-center gap-3 py-6">
         <AlertCircle className="w-10 h-10 text-yellow-500 flex-shrink-0" />
         <div>
           <div className="font-semibold text-lg">Нет активной смены</div>
-          <p className="text-gray-500 mt-1">Перейдите в <Link to="/admin/control" className="text-blue-600 underline">Панель управления</Link>, чтобы создать и запустить смену.</p>
+          <p className="text-gray-500 mt-3">Перейдите в <Link to="/admin/control" className="text-blue-600 underline">Панель управления</Link>, чтобы создать и запустить смену.</p>
         </div>
       </div>
     </div>
@@ -75,20 +75,20 @@ export default function AdminDashboard() {
       <div className="pulse-page-heading">
         <div>
           <div className="pulse-eyebrow">Пульс смены</div>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-.05em]">Состояние текущей смены</h1>
-          <p className="mt-2 text-sm text-[#6c8492]">{todayLabel} · Смена №{activeSeason.number} · {activeSeason.startDate} — {activeSeason.endDate}</p>
+          <h1 className="mt-3 text-3xl font-extrabold tracking-[-.05em]">Состояние текущей смены</h1>
+          <p className="mt-3 text-sm text-[#6c8492]">{todayLabel} · Смена №{activeSeason.number} · {activeSeason.startDate} — {activeSeason.endDate}</p>
         </div>
-        <div className="hidden items-center gap-2 rounded-full bg-[#e0f5ef] px-3 py-2 text-xs font-bold text-[#3b728e] sm:flex"><Activity className="h-4 w-4" /> Смена активна</div>
+        <div className="hidden items-center gap-3 rounded-full bg-[#e0f5ef] px-3 py-3 text-xs font-bold text-[#3b728e] sm:flex"><Activity className="h-4 w-4" /> Смена активна</div>
       </div>
       <div className="pulse-rhythm-line" />
       <div className="grid gap-3 md:grid-cols-3">
-        <div className="rounded-2xl border border-[#f1dfae] bg-[#fffaf0] px-4 py-3"><div className="text-xs font-extrabold uppercase tracking-[.12em] text-[#927328]">Требует внимания</div><div className="mt-1 text-sm font-semibold text-[#6d5416]">Проверьте посещаемость и дежурства на сегодня</div></div>
-        <div className="rounded-2xl border border-[#cde9e2] bg-[#effaf6] px-4 py-3"><div className="text-xs font-extrabold uppercase tracking-[.12em] text-[#438879]">Сегодняшний ритм</div><div className="mt-1 text-sm font-semibold text-[#35695e]">Планы, события и обязанности смены</div></div>
-        <div className="rounded-2xl border border-[#d6e5f1] bg-[#f0f7fc] px-4 py-3"><div className="text-xs font-extrabold uppercase tracking-[.12em] text-[#4c789d]">Сводка смены</div><div className="mt-1 text-sm font-semibold text-[#3e6688]">Команды и дети в одном обзоре</div></div>
+        <div className="rounded-2xl border border-[#f1dfae] bg-[#fffaf0] px-3 py-3"><div className="text-xs font-extrabold uppercase tracking-[.12em] text-[#927328]">Требует внимания</div><div className="mt-3 text-sm font-semibold text-[#6d5416]">Проверьте посещаемость и дежурства на сегодня</div></div>
+        <div className="rounded-2xl border border-[#cde9e2] bg-[#effaf6] px-3 py-3"><div className="text-xs font-extrabold uppercase tracking-[.12em] text-[#438879]">Сегодняшний ритм</div><div className="mt-3 text-sm font-semibold text-[#35695e]">Планы, события и обязанности смены</div></div>
+        <div className="rounded-2xl border border-[#d6e5f1] bg-[#f0f7fc] px-3 py-3"><div className="text-xs font-extrabold uppercase tracking-[.12em] text-[#4c789d]">Сводка смены</div><div className="mt-3 text-sm font-semibold text-[#3e6688]">Команды и дети в одном обзоре</div></div>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <StatCard label="Всего детей" value={totals.total} icon={<Users className="w-5 h-5 text-blue-600" />} color="blue" />
         <StatCard label="Присутствуют" value={totals.total - totals.absent} icon={<UserCheck className="w-5 h-5 text-green-600" />} color="green" />
         <StatCard label="Отсутствуют" value={totals.absent} icon={<UserX className="w-5 h-5 text-red-500" />} color="red" />
@@ -97,7 +97,7 @@ export default function AdminDashboard() {
 
       {/* Night duties today */}
       <div className="card">
-        <h2 className="font-semibold mb-3 flex items-center gap-2"><Moon className="w-5 h-5 text-[#4d94b4]" /> Ночные дежурные сегодня</h2>
+        <h2 className="font-semibold mb-3 flex items-center gap-3"><Moon className="w-5 h-5 text-[#4d94b4]" /> Ночные дежурные сегодня</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {BRIGADES.map(brigade => {
             const brigDuties = todayDuties.filter(d => d.brigadeId === brigade.id)
@@ -106,9 +106,9 @@ export default function AdminDashboard() {
               <div key={brigade.id} className={`rounded-lg border p-3 ${colors.bg} ${colors.border}`}>
                 <div className={`text-sm font-semibold ${colors.text}`}>{brigade.short}</div>
                 {brigDuties.length === 0 ? (
-                  <div className="text-xs text-gray-400 mt-1 italic">Не назначены</div>
+                  <div className="text-xs text-gray-400 mt-3 italic">Не назначены</div>
                 ) : (
-                  brigDuties.map(d => <div key={d.userId} className="text-xs mt-0.5">{d.fullName}</div>)
+                  brigDuties.map(d => <div key={d.userId} className="text-xs mt-3">{d.fullName}</div>)
                 )}
               </div>
             )
@@ -118,10 +118,10 @@ export default function AdminDashboard() {
 
       {/* Attendance table */}
       <div className="card p-0 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100">
+        <div className="px-6 py-3 border-b border-gray-100">
           <h2 className="font-semibold">Посещаемость по командам</h2>
         </div>
-        {loading ? <div className="text-center py-10 text-gray-400">Загрузка...</div> : (
+        {loading ? <div className="text-center py-9 text-gray-400">Загрузка...</div> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 border-b border-gray-200">
@@ -138,25 +138,25 @@ export default function AdminDashboard() {
               <tbody className="divide-y divide-gray-100">
                 {summary.map(t => (
                   <tr key={t.teamId} className="hover:bg-gray-50">
-                    <td className="px-6 py-2.5 font-semibold">№{t.number}</td>
-                    <td className="text-center px-3 py-2.5 text-pink-600">{t.totalGirls}</td>
-                    <td className="text-center px-3 py-2.5 text-blue-600">{t.totalBoys}</td>
-                    <td className="text-center px-3 py-2.5">{t.absentGirls > 0 ? <span className="badge-red">{t.absentGirls}</span> : <span className="text-gray-300">—</span>}</td>
-                    <td className="text-center px-3 py-2.5">{t.absentBoys > 0 ? <span className="badge-red">{t.absentBoys}</span> : <span className="text-gray-300">—</span>}</td>
-                    <td className="text-center px-3 py-2.5 font-medium">{t.total}</td>
-                    <td className="text-center px-3 py-2.5"><span className={t.absent > 0 ? 'badge-yellow' : 'badge-green'}>{t.total - t.absent}</span></td>
+                    <td className="px-6 py-3 font-semibold">№{t.number}</td>
+                    <td className="text-center px-3 py-3 text-pink-600">{t.totalGirls}</td>
+                    <td className="text-center px-3 py-3 text-blue-600">{t.totalBoys}</td>
+                    <td className="text-center px-3 py-3">{t.absentGirls > 0 ? <span className="badge-red">{t.absentGirls}</span> : <span className="text-gray-300">—</span>}</td>
+                    <td className="text-center px-3 py-3">{t.absentBoys > 0 ? <span className="badge-red">{t.absentBoys}</span> : <span className="text-gray-300">—</span>}</td>
+                    <td className="text-center px-3 py-3 font-medium">{t.total}</td>
+                    <td className="text-center px-3 py-3"><span className={t.absent > 0 ? 'badge-yellow' : 'badge-green'}>{t.total - t.absent}</span></td>
                   </tr>
                 ))}
               </tbody>
               <tfoot className="bg-gray-50 border-t-2 border-gray-200 font-semibold">
                 <tr>
-                  <td className="px-6 py-2.5">ИТОГО</td>
-                  <td className="text-center px-3 py-2.5 text-pink-600">{totals.totalGirls}</td>
-                  <td className="text-center px-3 py-2.5 text-blue-600">{totals.totalBoys}</td>
-                  <td className="text-center px-3 py-2.5 text-red-500">{totals.absentGirls}</td>
-                  <td className="text-center px-3 py-2.5 text-red-500">{totals.absentBoys}</td>
-                  <td className="text-center px-3 py-2.5">{totals.total}</td>
-                  <td className="text-center px-3 py-2.5 text-green-700">{totals.total - totals.absent}</td>
+                  <td className="px-6 py-3">ИТОГО</td>
+                  <td className="text-center px-3 py-3 text-pink-600">{totals.totalGirls}</td>
+                  <td className="text-center px-3 py-3 text-blue-600">{totals.totalBoys}</td>
+                  <td className="text-center px-3 py-3 text-red-500">{totals.absentGirls}</td>
+                  <td className="text-center px-3 py-3 text-red-500">{totals.absentBoys}</td>
+                  <td className="text-center px-3 py-3">{totals.total}</td>
+                  <td className="text-center px-3 py-3 text-green-700">{totals.total - totals.absent}</td>
                 </tr>
               </tfoot>
             </table>

@@ -98,23 +98,23 @@ export default function CounselorDashboard() {
       <div className="pulse-page-heading">
         <div>
           <div className="pulse-eyebrow">Сегодня в Пульсе</div>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-[-.05em]">
+          <h1 className="mt-3 text-3xl font-extrabold tracking-[-.05em]">
             Добро пожаловать, {userProfile?.fullName?.split(' ')[1] || 'вожатый'}!
           </h1>
-          <p className="mt-2 text-sm text-[#6c8492]">
+          <p className="mt-3 text-sm text-[#6c8492]">
             Команда №{userProfile?.teamNumber}
-            {userProfile?.brigadeName && <span className="ml-1 text-[#8ca5b3]">· {userProfile.brigadeName}</span>}
+            {userProfile?.brigadeName && <span className="ml-3 text-[#8ca5b3]">· {userProfile.brigadeName}</span>}
             {' '}· {todayLabel}
           </p>
         </div>
       </div>
       <div className="pulse-rhythm-line max-w-2xl" />
-      <div className="flex items-center gap-2 rounded-2xl border border-[#f1dfae] bg-[#fffaf0] px-4 py-3 text-sm text-[#7a6426]"><AlertCircle className="h-4 w-4" /> Сначала закройте то, что требует внимания, затем переходите к плану дня.</div>
+      <div className="flex items-center gap-3 rounded-2xl border border-[#f1dfae] bg-[#fffaf0] px-3 py-3 text-sm text-[#7a6426]"><AlertCircle className="h-4 w-4" /> Сначала закройте то, что требует внимания, затем переходите к плану дня.</div>
 
 
       {/* Quick links */}
-      <div className={`grid grid-cols-1 gap-4 ${hasEventInPlan ? 'sm:grid-cols-2' : 'sm:grid-cols-1 max-w-xs'}`}>
-        <Link to="/counselor/team" className="card hover:shadow-md transition-shadow flex items-center gap-4 group">
+      <div className={`grid grid-cols-1 gap-3 ${hasEventInPlan ? 'sm:grid-cols-2' : 'sm:grid-cols-1 max-w-xs'}`}>
+        <Link to="/counselor/team" className="card hover:shadow-md transition-shadow flex items-center gap-3 group">
           <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center flex-shrink-0">
             <CalendarDays className="w-6 h-6 text-blue-600" />
           </div>
@@ -126,7 +126,7 @@ export default function CounselorDashboard() {
         </Link>
 
         {hasEventInPlan && (
-          <Link to="/counselor/events" className="card hover:shadow-md transition-shadow flex items-center gap-4 group">
+          <Link to="/counselor/events" className="card hover:shadow-md transition-shadow flex items-center gap-3 group">
             <div className="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center flex-shrink-0">
               <Sparkles className="w-6 h-6 text-green-600" />
             </div>
@@ -141,28 +141,28 @@ export default function CounselorDashboard() {
 
       {/* Day plan card */}
       <div className="card">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold flex items-center gap-2">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-lg font-semibold flex items-center gap-3">
             <Clock className="w-5 h-5 text-blue-600" />
             План дня
           </h2>
         </div>
 
         {/* Date navigation */}
-        <div className="flex items-center gap-2 mb-4">
-          <button onClick={prevDate} className="p-1.5 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">
+        <div className="flex items-center gap-3 mb-3">
+          <button onClick={prevDate} className="p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">
             <ChevronLeft className="w-4 h-4 text-gray-500" />
           </button>
 
           <div className="flex-1 overflow-x-auto">
-            <div className="flex gap-1 min-w-0">
+            <div className="flex gap-3 min-w-0">
               {dateRange.map(date => {
                 const hasPlan = !!plansByDate[date]
                 return (
                   <button
                     key={date}
                     onClick={() => setSelectedDate(date)}
-                    className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors relative
+                    className={`flex-shrink-0 px-3 py-3 rounded-lg text-sm font-medium transition-colors relative
                       ${selectedDate === date
                         ? 'bg-blue-600 text-white'
                         : 'text-gray-500 hover:bg-gray-100 border border-gray-200'}`}
@@ -178,7 +178,7 @@ export default function CounselorDashboard() {
           </div>
 
           <button onClick={nextDate} disabled={!canGoNext}
-            className={`p-1.5 rounded-lg border border-gray-200 transition-colors
+            className={`p-3 rounded-lg border border-gray-200 transition-colors
               ${canGoNext ? 'hover:bg-gray-50' : 'opacity-30 cursor-not-allowed'}`}>
             <ChevronRight className="w-4 h-4 text-gray-500" />
           </button>
@@ -189,10 +189,10 @@ export default function CounselorDashboard() {
         </div>
 
         {loading ? (
-          <div className="py-8 text-center text-gray-400">Загрузка...</div>
+          <div className="py-9 text-center text-gray-400">Загрузка...</div>
         ) : !activePlan ? (
           <div className="py-6 text-center text-gray-400">
-            <Calendar className="w-8 h-8 mx-auto mb-2 opacity-40" />
+            <Calendar className="w-8 h-8 mx-auto mb-3 opacity-40" />
             <p className="text-sm">План на этот день не опубликован</p>
           </div>
         ) : (
@@ -203,14 +203,14 @@ export default function CounselorDashboard() {
               reminders={activePlan.reminders}
             />
             {myBlocks.length === 0 ? (
-              <div className="py-4 text-center text-gray-400 text-sm">Нет событий для вашей дружины</div>
+              <div className="py-3 text-center text-gray-400 text-sm">Нет событий для вашей дружины</div>
             ) : (
-              <div className="space-y-1 mt-2">
+              <div className="space-y-3 mt-3">
                 {myBlocks.map((block, i) => {
                   const brigLabel = getBrigadeLabel(block.brigadeGroup)
                   return (
-                    <div key={block.id || i} className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                      <span className="text-sm font-mono text-blue-700 font-semibold w-12 flex-shrink-0 pt-0.5">
+                    <div key={block.id || i} className="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                      <span className="text-sm font-mono text-blue-700 font-semibold w-12 flex-shrink-0 pt-3">
                         {block.time}
                       </span>
                       <span className="text-gray-800 flex-1">{block.title}</span>

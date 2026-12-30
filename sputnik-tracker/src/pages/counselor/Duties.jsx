@@ -28,10 +28,10 @@ export default function Duties() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Запись</h1>
 
-      <div className="flex gap-2 border-b border-gray-200 overflow-x-auto">
+      <div className="flex gap-3 border-b border-gray-200 overflow-x-auto">
         {tabs.map(({ id, label, icon: Icon }) => (
           <button key={id} onClick={() => setActiveTab(id)}
-            className={`flex items-center gap-1.5 px-4 py-2 text-sm font-medium border-b-2 whitespace-nowrap transition-colors
+            className={`flex items-center gap-3 px-3 py-3 text-sm font-medium border-b-2 whitespace-nowrap transition-colors
               ${activeTab === id ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
             <Icon className="w-4 h-4" />{label}
           </button>
@@ -39,7 +39,7 @@ export default function Duties() {
       </div>
 
       {!activeSeason ? (
-        <div className="card text-center py-8 text-gray-400">Нет активной смены</div>
+        <div className="card text-center py-9 text-gray-400">Нет активной смены</div>
       ) : (
         <>
           {activeTab === 'night' && <NightDuties userProfile={userProfile} activeSeason={activeSeason} />}
@@ -100,14 +100,14 @@ function NightDuties({ userProfile, activeSeason }) {
     finally { setSaving(null) }
   }
 
-  if (!brigadeId) return <div className="card text-center py-8 text-gray-400">Дружина не назначена</div>
-  if (loading) return <div className="text-center py-8 text-gray-400">Загрузка...</div>
+  if (!brigadeId) return <div className="card text-center py-9 text-gray-400">Дружина не назначена</div>
+  if (loading) return <div className="text-center py-9 text-gray-400">Загрузка...</div>
 
   return (
     <div className="card overflow-x-auto">
-      <h2 className="font-semibold mb-1">{userProfile.brigadeName} — Ночные дежурства</h2>
-      <p className="text-sm text-gray-500 mb-4">Максимум 2 дежурных в одну ночь. Нажмите на дату, чтобы записаться.</p>
-      <div className="space-y-2">
+      <h2 className="font-semibold mb-3">{userProfile.brigadeName} — Ночные дежурства</h2>
+      <p className="text-sm text-gray-500 mb-3">Максимум 2 дежурных в одну ночь. Нажмите на дату, чтобы записаться.</p>
+      <div className="space-y-3">
         {seasonDates.map(date => {
           const dayDuties = duties.filter(d => d.date === date)
           const isMine = dayDuties.some(d => d.userId === userProfile.uid)
@@ -123,7 +123,7 @@ function NightDuties({ userProfile, activeSeason }) {
               </button>
               <div className="flex-1">
                 <div className="font-medium text-sm">{dateLabel}</div>
-                <div className="text-xs text-gray-500 mt-0.5">
+                <div className="text-xs text-gray-500 mt-3">
                   {dayDuties.length === 0 ? 'Свободно' : dayDuties.map(d => d.fullName).join(', ')}
                   {dayDuties.length < 2 && dayDuties.length > 0 ? ` (ещё ${2 - dayDuties.length} место)` : ''}
                   {isFull ? ' — занято' : ''}
@@ -190,23 +190,23 @@ function DaysOff({ userProfile, activeSeason }) {
     finally { setSaving(null) }
   }
 
-  if (!brigadeId) return <div className="card text-center py-8 text-gray-400">Дружина не назначена</div>
-  if (loading) return <div className="text-center py-8 text-gray-400">Загрузка...</div>
+  if (!brigadeId) return <div className="card text-center py-9 text-gray-400">Дружина не назначена</div>
+  if (loading) return <div className="text-center py-9 text-gray-400">Загрузка...</div>
 
   return (
     <div className="card overflow-x-auto">
-      <div className="flex items-center justify-between mb-1">
+      <div className="flex items-center justify-between mb-3">
         <h2 className="font-semibold">{userProfile.brigadeName} — Выходные дни</h2>
-        <span className={`text-sm font-medium px-3 py-1 rounded-full ${limitReached ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`}>
+        <span className={`text-sm font-medium px-3 py-3 rounded-full ${limitReached ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`}>
           {myDaysOffCount}/{MAX_DAYS_OFF} использовано
         </span>
       </div>
-      <p className="text-sm text-gray-500 mb-4">
+      <p className="text-sm text-gray-500 mb-3">
         {limitReached
           ? '⚠️ Лимит выходных на смену исчерпан. Вы можете отменить уже записанный выходной.'
           : `Нажмите на дату чтобы записать выходной (ровно 24 часа). Лимит: ${MAX_DAYS_OFF} выходных за смену.`}
       </p>
-      <div className="space-y-2">
+      <div className="space-y-3">
         {seasonDates.map(date => {
           const myDayOff = daysOff.find(d => d.date === date && d.userId === userProfile.uid)
           const allOnDate = daysOff.filter(d => d.date === date)
@@ -233,10 +233,10 @@ function DaysOff({ userProfile, activeSeason }) {
                 </div>
               </div>
               {editingDate === date && !myDayOff && canBook && (
-                <div className="mt-2 flex items-center gap-2 pl-11">
+                <div className="mt-3 flex items-center gap-3 pl-12">
                   <span className="text-sm text-gray-600">Начало выходного:</span>
-                  <input type="time" className="input w-28 text-sm py-1" value={startTime} onChange={e => setStartTime(e.target.value)} />
-                  <button onClick={() => saveDayOff(date)} disabled={saving === date} className="btn-primary text-sm px-3 py-1.5">
+                  <input type="time" className="input w-28 text-sm py-3" value={startTime} onChange={e => setStartTime(e.target.value)} />
+                  <button onClick={() => saveDayOff(date)} disabled={saving === date} className="btn-primary text-sm px-3 py-3">
                     {saving === date ? '...' : 'Сохранить'}
                   </button>
                 </div>
@@ -313,16 +313,16 @@ function StageBooking({ userProfile, activeSeason }) {
     }))
   }
 
-  if (loading) return <div className="text-center py-8 text-gray-400">Загрузка...</div>
+  if (loading) return <div className="text-center py-9 text-gray-400">Загрузка...</div>
   if (events.length === 0) return (
-    <div className="card text-center py-8 text-gray-400">
-      <Music className="w-10 h-10 mx-auto mb-2 opacity-40" />
+    <div className="card text-center py-9 text-gray-400">
+      <Music className="w-10 h-10 mx-auto mb-3 opacity-40" />
       <p>Бронь эстрады пока не открыта</p>
     </div>
   )
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {events.map(event => {
         const eventSlots = slots[event.id] || {}
         const myBooking = Object.values(eventSlots).find(s => s.booking?.teamId === userProfile.teamId)
@@ -330,7 +330,7 @@ function StageBooking({ userProfile, activeSeason }) {
 
         return (
           <div key={event.id} className="card">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between mb-3">
               <div>
                 <h2 className="font-semibold">{event.name}</h2>
                 <p className="text-sm text-gray-500">{event.date}</p>
@@ -338,25 +338,25 @@ function StageBooking({ userProfile, activeSeason }) {
               {myBooking && <span className="badge-green text-xs">Забронировано: {myBooking.booking.time}</span>}
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3">
               {[
                 { label: 'Утро (10:30–13:00)', times: STAGE_MORNING.filter(t => eventSlots[t]) },
                 { label: 'Вечер (16:30–19:00)', times: STAGE_EVENING.filter(t => eventSlots[t]) },
               ].map(({ label, times }) => times.length > 0 && (
                 <div key={label}>
-                  <div className="text-xs font-medium text-gray-500 mb-2">{label}</div>
-                  <div className="space-y-1.5">
+                  <div className="text-xs font-medium text-gray-500 mb-3">{label}</div>
+                  <div className="space-y-3">
                     {times.map(time => {
                       const slot = eventSlots[time]
                       const isBooked = !!slot?.booking
                       const isMine = slot?.booking?.teamId === userProfile.teamId
                       const isSaving = saving === `${event.id}_${time}`
                       return (
-                        <div key={time} className={`flex items-center justify-between p-2 rounded-lg text-sm
+                        <div key={time} className={`flex items-center justify-between p-3 rounded-lg text-sm
                           ${isMine ? 'bg-blue-50 border border-blue-200' : isBooked ? 'bg-red-50 border border-red-100' : 'border border-gray-200 hover:bg-gray-50'}`}>
                           <span className="font-mono font-medium">{time}</span>
                           {isMine ? (
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-3">
                               <span className="text-blue-600 text-xs">Ваша команда</span>
                               <button onClick={() => cancelBooking(slot.booking.id, event.id, time)} className="text-red-400 hover:text-red-600 text-xs">Отмена</button>
                             </div>
@@ -364,7 +364,7 @@ function StageBooking({ userProfile, activeSeason }) {
                             <span className="text-red-500 text-xs">Команда №{slot.booking.teamNumber}</span>
                           ) : (
                             <button onClick={() => bookSlot(event.id, time, slot.slotId)} disabled={!!myBooking || isSaving}
-                              className={`text-xs px-2 py-0.5 rounded ${myBooking ? 'text-gray-400 cursor-not-allowed' : 'text-blue-600 hover:bg-blue-100'}`}>
+                              className={`text-xs px-3 py-3 rounded ${myBooking ? 'text-gray-400 cursor-not-allowed' : 'text-blue-600 hover:bg-blue-100'}`}>
                               {isSaving ? '...' : 'Забронировать'}
                             </button>
                           )}

@@ -50,8 +50,8 @@ export default function Layout({ children }) {
   return (
     <div className="page-shell">
       <header className="sticky top-0 z-50 border-b border-[#d4e8f0] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[68px] w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-          <Link to={isAdmin ? '/admin' : '/counselor'} className="flex items-center gap-2.5" aria-label="Пульс — на главную">
+        <div className="mx-auto flex h-[68px] w-full max-w-[1440px] items-center justify-between gap-3 px-3 sm:px-6 lg:px-9">
+          <Link to={isAdmin ? '/admin' : '/counselor'} className="flex items-center gap-3" aria-label="Пульс — на главную">
             <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#e0f5ef] text-[#3b728e]">
               <Activity className="h-5 w-5" strokeWidth={2.5} />
             </div>
@@ -61,13 +61,13 @@ export default function Layout({ children }) {
             </div>
           </Link>
 
-          <div className="hidden items-center gap-2 md:flex">
-            <div className="flex items-center gap-2 rounded-full border border-[#d4e8f0] bg-[#f7fcf9] px-3 py-2 text-xs font-semibold text-[#577a8b]">
+          <div className="hidden items-center gap-3 md:flex">
+            <div className="flex items-center gap-3 rounded-full border border-[#d4e8f0] bg-[#f7fcf9] px-3 py-3 text-xs font-semibold text-[#577a8b]">
               <span className="h-2 w-2 rounded-full bg-[#79c7ab]" />
               {isAdmin ? 'Администрация' : `Команда №${userProfile?.teamNumber || '—'}`}
             </div>
             <div className="h-7 w-px bg-[#d4e8f0]" />
-            <div className="flex items-center gap-2 rounded-xl px-2 py-1.5">
+            <div className="flex items-center gap-3 rounded-xl px-3 py-3">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f3d37e] text-xs font-extrabold text-[#6d5a28]">
                 {userProfile?.fullName?.trim()?.[0] || 'П'}
               </div>
@@ -76,66 +76,66 @@ export default function Layout({ children }) {
                 <div className="text-[11px] text-[#7895a4]">{isAdmin ? ADMIN_ROLE_LABELS[userProfile?.adminRole] || 'Администратор' : userProfile?.brigadeName || 'Вожатый'}</div>
               </div>
             </div>
-            <button onClick={handleLogout} className="rounded-xl p-2 text-[#6c8492] transition-colors hover:bg-[#ffebe8] hover:text-[#a9473d]" title="Выйти" aria-label="Выйти">
+            <button onClick={handleLogout} className="rounded-xl p-3 text-[#6c8492] transition-colors hover:bg-[#ffebe8] hover:text-[#a9473d]" title="Выйти" aria-label="Выйти">
               <LogOut className="h-4 w-4" />
             </button>
           </div>
 
-          <button className="rounded-xl p-2 text-[#577a8b] hover:bg-[#eef8f3] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Открыть меню">
+          <button className="rounded-xl p-3 text-[#577a8b] hover:bg-[#eef8f3] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Открыть меню">
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        <div className="pulse-rhythm-line mx-4 sm:mx-6 lg:mx-10" />
+        <div className="pulse-rhythm-line mx-3 sm:mx-6 lg:mx-9" />
 
         {menuOpen && (
-          <div className="border-t border-[#d4e8f0] bg-white px-4 py-3 md:hidden">
-            <div className="mb-2 flex items-center gap-3 border-b border-[#edf3f0] pb-3">
+          <div className="border-t border-[#d4e8f0] bg-white px-3 py-3 md:hidden">
+            <div className="mb-3 flex items-center gap-3 border-b border-[#edf3f0] pb-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E3FC87] text-sm font-extrabold text-[#253A82]">{userProfile?.fullName?.trim()?.[0] || 'П'}</div>
               <div><div className="text-sm font-bold">{userProfile?.fullName}</div><div className="text-xs text-[#7895a4]">{activeLabel}</div></div>
             </div>
             {links.map(({ to, label, icon: Icon }) => (
-              <Link key={to} to={to} onClick={() => setMenuOpen(false)} className={`mb-1 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold ${isActivePath(location.pathname, to) ? 'bg-[#e0f5ef] text-[#3b728e]' : 'text-[#577a8b] hover:bg-[#f4fbfe]'}`}>
+              <Link key={to} to={to} onClick={() => setMenuOpen(false)} className={`mb-3 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold ${isActivePath(location.pathname, to) ? 'bg-[#e0f5ef] text-[#3b728e]' : 'text-[#577a8b] hover:bg-[#f4fbfe]'}`}>
                 <Icon className="h-4 w-4" />{label}
               </Link>
             ))}
-            <button onClick={handleLogout} className="mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#a9473d] hover:bg-[#ffebe8]"><LogOut className="h-4 w-4" />Выйти</button>
+            <button onClick={handleLogout} className="mt-3 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[#a9473d] hover:bg-[#ffebe8]"><LogOut className="h-4 w-4" />Выйти</button>
           </div>
         )}
       </header>
 
       <div className="mx-auto flex w-full max-w-[1440px]">
-        <aside className="hidden w-[228px] shrink-0 border-r border-[#d4e8f0] px-4 py-6 lg:block">
-          <div className="mb-5 px-3 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#91a79d]">Разделы</div>
-          <nav className="space-y-1">
+        <aside className="hidden w-[228px] shrink-0 border-r border-[#d4e8f0] px-3 py-6 lg:block">
+          <div className="mb-6 px-3 text-[10px] font-extrabold uppercase tracking-[.16em] text-[#91a79d]">Разделы</div>
+          <nav className="space-y-3">
             {links.map(({ to, label, icon: Icon }) => (
-              <Link key={to} to={to} className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${isActivePath(location.pathname, to) ? 'bg-[#e0f5ef] text-[#3b728e]' : 'text-[#688078] hover:bg-white hover:text-[#3b728e]'}`}>
+              <Link key={to} to={to} className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition-colors ${isActivePath(location.pathname, to) ? 'bg-[#e0f5ef] text-[#3b728e]' : 'text-[#688078] hover:bg-white hover:text-[#3b728e]'}`}>
                 <Icon className={`h-[18px] w-[18px] ${isActivePath(location.pathname, to) ? 'text-[#4d94b4]' : 'text-[#94aaa0] group-hover:text-[#4d94b4]'}`} />
                 {label}
               </Link>
             ))}
           </nav>
-          <div className="mt-8 rounded-2xl border border-[#d4e8f0] bg-[#f7fcf9] p-4">
-            <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#E3FC87] text-[#253A82]"><Activity className="h-4 w-4" /></div>
+          <div className="mt-9 rounded-2xl border border-[#d4e8f0] bg-[#f7fcf9] p-3">
+            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-[#E3FC87] text-[#253A82]"><Activity className="h-4 w-4" /></div>
             <div className="text-xs font-bold text-[#263846]">Пульс смены</div>
-            <p className="mt-1 text-[11px] leading-4 text-[#7895a4]">Все важные дела дня в одном ритме.</p>
+            <p className="mt-3 text-[11px] leading-4 text-[#7895a4]">Все важные дела дня в одном ритме.</p>
           </div>
         </aside>
 
         <main className="page-content min-w-0 flex-1">{children}</main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#d4e8f0] bg-white/95 px-2 py-2 backdrop-blur-md lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#d4e8f0] bg-white/95 px-3 py-3 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-around">
           {links.slice(0, 5).map(({ to, label, icon: Icon }) => (
-            <Link key={to} to={to} className={`flex min-w-[58px] flex-col items-center gap-1 rounded-xl px-2 py-1 text-[10px] font-bold ${isActivePath(location.pathname, to) ? 'bg-[#e0f5ef] text-[#3b728e]' : 'text-[#80958c]'}`}>
+            <Link key={to} to={to} className={`flex min-w-0 flex-1 flex-col items-center gap-0 rounded-xl px-0 py-3 text-[10px] font-bold ${isActivePath(location.pathname, to) ? 'bg-[#e0f5ef] text-[#3b728e]' : 'text-[#80958c]'}`}>
               <Icon className="h-4 w-4" />{label}
             </Link>
           ))}
         </div>
       </nav>
 
-      <footer className="hidden border-t border-[#d4e8f0] py-4 text-center text-[11px] text-[#8ba097] lg:block">Пульс · рабочий ритм смены · {new Date().getFullYear()}</footer>
+      <footer className="hidden border-t border-[#d4e8f0] py-3 text-center text-[11px] text-[#8ba097] lg:block">Пульс · рабочий ритм смены · {new Date().getFullYear()}</footer>
     </div>
   )
 }

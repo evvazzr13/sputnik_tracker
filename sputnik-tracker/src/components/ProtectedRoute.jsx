@@ -15,11 +15,11 @@ export default function ProtectedRoute({ children, requireRole }) {
   const isArchivePath = typeof window !== 'undefined' && window.location.pathname === '/archive'
   if (userProfile?.role === 'counselor' && !userProfile?.teamId && !isArchivePath) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 p-3">
         <div className="card max-w-md w-full text-center">
-          <div className="text-4xl mb-4">⏳</div>
-          <h2 className="text-xl font-bold mb-2">Ожидание подтверждения</h2>
-          <p className="text-gray-600 mb-4">
+          <div className="text-4xl mb-3">⏳</div>
+          <h2 className="text-xl font-bold mb-3">Ожидание подтверждения</h2>
+          <p className="text-gray-600 mb-3">
             Ваш аккаунт зарегистрирован. Администратор должен назначить вам команду.
             После этого вы получите доступ к системе.
           </p>

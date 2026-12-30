@@ -18,8 +18,8 @@ rounded:
   md: '16px'
   lg: '24px'
 spacing:
-  unit: '4px'
-  page: '32px'
+  unit: '12px'
+  page: '36px desktop / 12px mobile'
 components:
   card:
     backgroundColor: '#FFFFFF'
@@ -37,7 +37,7 @@ components:
 
 <!-- impeccable:design-map -->
 Colors: primary #253A82, primaryDeep #1B2B65, ground #F7F8FC, surface #FFFFFF, mint #E3FC87, sky #C0E0FF, signal #FFB2F7, electricBlue #88A2FF, violet #AB9DFF, danger #FFB2F7
-Spacing: unit 4px, page 32px
+Spacing: 12px within groups, 24px between related groups, 36px for major page separation; page padding 12px mobile, 24px tablet, 36px desktop
 Radius: sm 12px, md 16px, lg 24px
 Don't:
 - Don't use decorative gradients as the main interaction.

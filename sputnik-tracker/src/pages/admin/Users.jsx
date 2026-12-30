@@ -67,45 +67,45 @@ export default function AdminUsers() {
     return `Вожатый${u.teamNumber ? ` (Команда №${u.teamNumber})` : ' (без команды)'}`
   }
 
-  if (loading) return <div className="text-center py-16 text-gray-400">Загрузка...</div>
+  if (loading) return <div className="text-center py-15 text-gray-400">Загрузка...</div>
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Пользователи</h1>
-        <button onClick={() => setShowForm(!showForm)} className="btn-primary flex items-center gap-2">
+        <button onClick={() => setShowForm(!showForm)} className="btn-primary flex items-center gap-3">
           <Plus className="w-4 h-4" /> Добавить администратора
         </button>
       </div>
 
       {showForm && (
         <div className="card">
-          <h2 className="font-semibold mb-4">Новый аккаунт администрации</h2>
+          <h2 className="font-semibold mb-3">Новый аккаунт администрации</h2>
           {error && <div className="text-red-600 text-sm mb-3 p-3 bg-red-50 rounded-lg">{error}</div>}
-          <form onSubmit={createAdmin} className="space-y-4 max-w-md">
+          <form onSubmit={createAdmin} className="space-y-3 max-w-md">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">ФИО</label>
+              <label className="block text-sm font-medium text-gray-700 mb-3">ФИО</label>
               <input type="text" className="input" required value={form.fullName}
                 onChange={e => setForm(f => ({ ...f, fullName: e.target.value }))} placeholder="Иванова Мария Петровна" />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Должность</label>
+              <label className="block text-sm font-medium text-gray-700 mb-3">Должность</label>
               <select className="input" value={form.adminRole}
                 onChange={e => setForm(f => ({ ...f, adminRole: e.target.value }))}>
                 {ADMIN_ROLES.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <label className="block text-sm font-medium text-gray-700 mb-3">Email</label>
               <input type="email" className="input" required value={form.email}
                 onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Пароль</label>
+              <label className="block text-sm font-medium text-gray-700 mb-3">Пароль</label>
               <input type="password" className="input" required minLength={6} value={form.password}
                 onChange={e => setForm(f => ({ ...f, password: e.target.value }))} placeholder="Минимум 6 символов" />
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <button type="submit" disabled={saving} className="btn-primary">{saving ? 'Создаём...' : 'Создать'}</button>
               <button type="button" onClick={() => setShowForm(false)} className="btn-secondary">Отмена</button>
             </div>
@@ -115,7 +115,7 @@ export default function AdminUsers() {
 
       {/* Admins */}
       <div className="card p-0 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 flex items-center gap-2">
+        <div className="px-6 py-3 border-b border-gray-100 flex items-center gap-3">
           <Shield className="w-5 h-5 text-blue-600" />
           <h2 className="font-semibold">Администрация ({admins.length})</h2>
         </div>
@@ -123,16 +123,16 @@ export default function AdminUsers() {
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr>
               <th className="text-left px-6 py-3 font-medium text-gray-600">ФИО</th>
-              <th className="text-left px-4 py-3 font-medium text-gray-600">Должность</th>
-              <th className="text-left px-4 py-3 font-medium text-gray-600">Email</th>
+              <th className="text-left px-3 py-3 font-medium text-gray-600">Должность</th>
+              <th className="text-left px-3 py-3 font-medium text-gray-600">Email</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
             {admins.map(u => (
               <tr key={u.id} className="hover:bg-gray-50">
                 <td className="px-6 py-3 font-medium">{u.fullName}</td>
-                <td className="px-4 py-3"><span className="badge-blue">{getRoleLabel(u)}</span></td>
-                <td className="px-4 py-3 text-gray-500">{u.email}</td>
+                <td className="px-3 py-3"><span className="badge-blue">{getRoleLabel(u)}</span></td>
+                <td className="px-3 py-3 text-gray-500">{u.email}</td>
               </tr>
             ))}
           </tbody>
@@ -141,7 +141,7 @@ export default function AdminUsers() {
 
       {/* Counselors */}
       <div className="card p-0 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 flex items-center gap-2">
+        <div className="px-6 py-3 border-b border-gray-100 flex items-center gap-3">
           <UserCircle className="w-5 h-5 text-green-600" />
           <h2 className="font-semibold">Вожатые ({counselors.length})</h2>
         </div>
@@ -149,9 +149,9 @@ export default function AdminUsers() {
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr>
               <th className="text-left px-6 py-3 font-medium text-gray-600">ФИО</th>
-              <th className="text-center px-4 py-3 font-medium text-gray-600">Команда</th>
-              <th className="text-left px-4 py-3 font-medium text-gray-600">Email</th>
-              <th className="text-center px-4 py-3 font-medium text-gray-600">Статус</th>
+              <th className="text-center px-3 py-3 font-medium text-gray-600">Команда</th>
+              <th className="text-left px-3 py-3 font-medium text-gray-600">Email</th>
+              <th className="text-center px-3 py-3 font-medium text-gray-600">Статус</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -161,9 +161,9 @@ export default function AdminUsers() {
             {counselors.map(u => (
               <tr key={u.id} className="hover:bg-gray-50">
                 <td className="px-6 py-3 font-medium">{u.fullName}</td>
-                <td className="px-4 py-3 text-center">{u.teamNumber ? `№${u.teamNumber}` : <span className="text-gray-400">—</span>}</td>
-                <td className="px-4 py-3 text-gray-500">{u.email}</td>
-                <td className="px-4 py-3 text-center">
+                <td className="px-3 py-3 text-center">{u.teamNumber ? `№${u.teamNumber}` : <span className="text-gray-400">—</span>}</td>
+                <td className="px-3 py-3 text-gray-500">{u.email}</td>
+                <td className="px-3 py-3 text-center">
                   {u.teamId ? <span className="badge-green">Активен</span> : <span className="badge-yellow">Ожидает команды</span>}
                 </td>
               </tr>

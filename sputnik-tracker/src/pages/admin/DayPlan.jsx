@@ -167,20 +167,20 @@ export default function AdminDayPlan() {
 
   const allPreview = [...fixedBlocks.map(b => ({ ...b, isFixed: true })), ...draftBlocks].sort((a, b) => a.time.localeCompare(b.time))
 
-  if (loading) return <div className="text-center py-16 text-gray-400">Загрузка...</div>
+  if (loading) return <div className="text-center py-15 text-gray-400">Загрузка...</div>
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Управление планом дня</h1>
 
-      <div className="flex gap-2 border-b border-gray-200">
+      <div className="flex gap-3 border-b border-gray-200">
         {[
           { id: 'plan', label: 'План на завтра' },
           { id: 'fixed', label: 'Постоянные блоки' },
           { id: 'history', label: 'История' },
         ].map(tab => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors
+            className={`px-3 py-3 text-sm font-medium border-b-2 transition-colors
               ${activeTab === tab.id ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
             {tab.label}
           </button>
@@ -189,19 +189,19 @@ export default function AdminDayPlan() {
 
       {activeTab === 'plan' && (
         <div className="grid lg:grid-cols-2 gap-6">
-          <div className="space-y-4">
+          <div className="space-y-3">
             {/* Day info */}
-            <div className="card space-y-4">
-              <h2 className="font-semibold flex items-center gap-2"><Star className="w-4 h-4 text-yellow-500" /> Информация дня</h2>
+            <div className="card space-y-3">
+              <h2 className="font-semibold flex items-center gap-3"><Star className="w-4 h-4 text-yellow-500" /> Информация дня</h2>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Тематика дня</label>
+                <label className="block text-sm font-medium text-gray-700 mb-3">Тематика дня</label>
                 <input type="text" className="input" value={theme} onChange={e => setTheme(e.target.value)} placeholder="Например: День народной культуры" />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Дежурные команды (из команд 1–8)</label>
-                <div className="flex gap-2">
+                <label className="block text-sm font-medium text-gray-700 mb-3">Дежурные команды (из команд 1–8)</label>
+                <div className="flex gap-3">
                   <select className="input" value={dutyTeam1} onChange={e => setDutyTeam1(e.target.value)}>
                     <option value="">— Команда 1 —</option>
                     {[1,2,3,4,5,6,7,8].map(n => (
@@ -216,15 +216,15 @@ export default function AdminDayPlan() {
                   </select>
                 </div>
                 {(dutyTeam1 || dutyTeam2) && (
-                  <div className="text-xs text-gray-500 mt-1">
+                  <div className="text-xs text-gray-500 mt-3">
                     Итого: {getDutyTeamsString(dutyTeam1, dutyTeam2)}
                   </div>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1 flex items-center gap-1"><Bell className="w-3.5 h-3.5" /> Важные напоминания</label>
-                <div className="flex gap-2 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-3 flex items-center gap-3"><Bell className="w-3.5 h-3.5" /> Важные напоминания</label>
+                <div className="flex gap-3 mb-3">
                   <input type="text" className="input" value={newReminder} onChange={e => setNewReminder(e.target.value)}
                     placeholder="Текст напоминания" onKeyDown={e => e.key === 'Enter' && addReminder()} />
                   <button onClick={addReminder} disabled={!newReminder.trim()} className="btn-primary px-3 flex-shrink-0"><Plus className="w-4 h-4" /></button>
@@ -232,9 +232,9 @@ export default function AdminDayPlan() {
                 {reminders.length === 0 ? (
                   <div className="text-sm text-gray-400 italic">Нет напоминаний</div>
                 ) : (
-                  <div className="space-y-1">
+                  <div className="space-y-3">
                     {reminders.map((r, i) => (
-                      <div key={i} className="flex items-center gap-2 bg-yellow-50 border border-yellow-200 rounded-lg px-3 py-1.5">
+                      <div key={i} className="flex items-center gap-3 bg-yellow-50 border border-yellow-200 rounded-lg px-3 py-3">
                         <Bell className="w-3.5 h-3.5 text-yellow-600 flex-shrink-0" />
                         <span className="flex-1 text-sm">{r}</span>
                         <button onClick={() => removeReminder(i)} className="text-gray-300 hover:text-red-500"><Trash2 className="w-3.5 h-3.5" /></button>
@@ -246,74 +246,74 @@ export default function AdminDayPlan() {
             </div>
 
             {/* Variable blocks */}
-            <div className="card space-y-4">
+            <div className="card space-y-3">
               <h2 className="font-semibold">Переменные события на {tomorrowLabel}</h2>
 
               {/* Brigade group selector */}
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1">Для какой дружины:</label>
+                <label className="block text-xs font-medium text-gray-500 mb-3">Для какой дружины:</label>
                 <select className="input text-sm" value={newBrigadeGroup} onChange={e => setNewBrigadeGroup(e.target.value)}>
                   {BRIGADE_GROUPS.map(g => <option key={g.value} value={g.value}>{g.label}</option>)}
                 </select>
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex gap-3">
                 <input type="time" className="input w-28 flex-shrink-0" value={newDraft.time} onChange={e => setNewDraft(p => ({ ...p, time: e.target.value }))} />
                 <input type="text" className="input" value={newDraft.title} onChange={e => setNewDraft(p => ({ ...p, title: e.target.value }))}
                   placeholder="Название события" onKeyDown={e => e.key === 'Enter' && addDraftBlock()} />
                 <button onClick={addDraftBlock} disabled={!newDraft.time || !newDraft.title.trim()} className="btn-primary px-3 flex-shrink-0"><Plus className="w-4 h-4" /></button>
               </div>
-              <label className="flex items-start gap-3 rounded-xl border border-[#E3FC87] bg-[#FBFEEA] px-3 py-2.5 text-sm text-gray-700">
-                <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#253A82]" checked={isEvent} onChange={e => setIsEvent(e.target.checked)} />
+              <label className="flex items-start gap-3 rounded-xl border border-[#E3FC87] bg-[#FBFEEA] px-3 py-3 text-sm text-gray-700">
+                <input type="checkbox" className="mt-3 h-4 w-4 accent-[#253A82]" checked={isEvent} onChange={e => setIsEvent(e.target.checked)} />
                 <span><strong>Это мероприятие</strong><span className="block text-xs text-gray-500">Событие появится на вкладке «Мероприятия», а вожатые смогут подать название номера своей команды.</span></span>
               </label>
 
               {draftBlocks.length === 0 ? (
-                <div className="text-center py-4 text-gray-400 text-sm border border-dashed border-gray-200 rounded-lg">Добавьте события выше</div>
+                <div className="text-center py-3 text-gray-400 text-sm border border-dashed border-gray-200 rounded-lg">Добавьте события выше</div>
               ) : (
-                <div className="space-y-1.5">
+                <div className="space-y-3">
                   {draftBlocks.map(block => {
                     const bgLabel = BRIGADE_GROUPS.find(g => g.value === (block.brigadeGroup || 'all'))?.label
                     return (
-                      <div key={block.id} className={`flex items-center gap-2 p-2 rounded-lg ${block.eventId ? 'bg-purple-50' : 'bg-gray-50'}`}>
+                      <div key={block.id} className={`flex items-center gap-3 p-3 rounded-lg ${block.eventId ? 'bg-purple-50' : 'bg-gray-50'}`}>
                         <span className="text-sm font-mono text-blue-700 font-semibold w-12">{block.time}</span>
                         <span className="flex-1 text-sm">{block.title}</span>
                         {block.brigadeGroup && block.brigadeGroup !== 'all' && (
                           <span className="badge-yellow text-xs flex-shrink-0">{bgLabel}</span>
                         )}
                         {block.eventId && <span className="badge-blue text-xs flex-shrink-0">мероприятие</span>}
-                        <button onClick={() => removeDraftBlock(block.id)} className="text-gray-300 hover:text-red-500 transition-colors p-1"><Trash2 className="w-4 h-4" /></button>
+                        <button onClick={() => removeDraftBlock(block.id)} className="text-gray-300 hover:text-red-500 transition-colors p-3"><Trash2 className="w-4 h-4" /></button>
                       </div>
                     )
                   })}
                 </div>
               )}
 
-              <div className="flex items-center gap-3 pt-2">
-                <button onClick={saveDraft} disabled={saving} className="btn-secondary flex items-center gap-2 text-sm">
+              <div className="flex items-center gap-3 pt-3">
+                <button onClick={saveDraft} disabled={saving} className="btn-secondary flex items-center gap-3 text-sm">
                   <Save className="w-4 h-4" /> {saving ? 'Сохраняем...' : 'Сохранить черновик'}
                 </button>
-                <button onClick={publishPlan} disabled={publishing} className="btn-green flex items-center gap-2 text-sm">
+                <button onClick={publishPlan} disabled={publishing} className="btn-green flex items-center gap-3 text-sm">
                   <Send className="w-4 h-4" /> {publishing ? 'Публикуем...' : 'Отправить план на завтра'}
                 </button>
               </div>
-              {published && <div className="flex items-center gap-2 text-green-600 text-sm font-medium"><CheckCircle className="w-4 h-4" /> Опубликовано!</div>}
+              {published && <div className="flex items-center gap-3 text-green-600 text-sm font-medium"><CheckCircle className="w-4 h-4" /> Опубликовано!</div>}
             </div>
           </div>
 
           {/* Preview */}
           <div className="card">
-            <h2 className="font-semibold mb-3 flex items-center gap-2"><Calendar className="w-4 h-4 text-blue-600" /> Предпросмотр</h2>
+            <h2 className="font-semibold mb-3 flex items-center gap-3"><Calendar className="w-4 h-4 text-blue-600" /> Предпросмотр</h2>
             <DayInfoPreview theme={theme} dutyTeams={getDutyTeamsString(dutyTeam1, dutyTeam2)} reminders={reminders} />
             {allPreview.length === 0 ? (
               <div className="text-center py-6 text-gray-400 text-sm">Нет событий</div>
             ) : (
-              <div className="space-y-1.5 mt-3">
+              <div className="space-y-3 mt-3">
                 {allPreview.map((block, i) => {
                   const bgValue = block.brigadeGroup || 'all'
                   const bgLabel = BRIGADE_GROUPS.find(g => g.value === bgValue)?.label
                   return (
-                    <div key={block.id || i} className="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-50">
+                    <div key={block.id || i} className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50">
                       <span className="text-sm font-mono text-blue-700 font-semibold w-12 flex-shrink-0">{block.time}</span>
                       <span className="flex-1 text-sm">{block.title}</span>
                       {bgValue !== 'all' && (
@@ -331,18 +331,18 @@ export default function AdminDayPlan() {
       )}
 
       {activeTab === 'fixed' && (
-        <div className="card space-y-4 max-w-xl">
-          <h2 className="font-semibold flex items-center gap-2"><Pin className="w-4 h-4 text-orange-500" /> Постоянные блоки</h2>
+        <div className="card space-y-3 max-w-xl">
+          <h2 className="font-semibold flex items-center gap-3"><Pin className="w-4 h-4 text-orange-500" /> Постоянные блоки</h2>
           <p className="text-sm text-gray-500">Отображаются каждый день. Можно ограничить по дружине.</p>
 
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Для какой дружины:</label>
+            <label className="block text-xs font-medium text-gray-500 mb-3">Для какой дружины:</label>
             <select className="input text-sm" value={newFixed.brigadeGroup} onChange={e => setNewFixed(p => ({ ...p, brigadeGroup: e.target.value }))}>
               {BRIGADE_GROUPS.map(g => <option key={g.value} value={g.value}>{g.label}</option>)}
             </select>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex gap-3">
             <input type="time" className="input w-28 flex-shrink-0" value={newFixed.time} onChange={e => setNewFixed(p => ({ ...p, time: e.target.value }))} />
             <input type="text" className="input" value={newFixed.title} onChange={e => setNewFixed(p => ({ ...p, title: e.target.value }))}
               placeholder="Название события" onKeyDown={e => e.key === 'Enter' && addFixedBlock()} />
@@ -352,18 +352,18 @@ export default function AdminDayPlan() {
           {fixedBlocks.length === 0 ? (
             <div className="text-center py-6 text-gray-400 text-sm border border-dashed border-gray-200 rounded-lg">Постоянные блоки не добавлены</div>
           ) : (
-            <div className="space-y-1.5">
+            <div className="space-y-3">
               {fixedBlocks.map(block => {
                 const brigLabel = BRIGADE_GROUPS.find(g => g.value === (block.brigadeGroup || 'all'))?.label
                 return (
-                  <div key={block.id} className="flex items-center gap-2 p-2 rounded-lg bg-orange-50">
+                  <div key={block.id} className="flex items-center gap-3 p-3 rounded-lg bg-orange-50">
                     <span className="text-sm font-mono text-orange-700 font-semibold w-12">{block.time}</span>
                     <span className="flex-1 text-sm">{block.title}</span>
                     {block.brigadeGroup && block.brigadeGroup !== 'all'
                       ? <span className="badge-yellow text-xs">{brigLabel}</span>
                       : <span className="badge-yellow text-xs">все дружины</span>
                     }
-                    <button onClick={() => deleteFixedBlock(block.id)} className="text-gray-300 hover:text-red-500 transition-colors p-1"><Trash2 className="w-4 h-4" /></button>
+                    <button onClick={() => deleteFixedBlock(block.id)} className="text-gray-300 hover:text-red-500 transition-colors p-3"><Trash2 className="w-4 h-4" /></button>
                   </div>
                 )
               })}
@@ -375,23 +375,23 @@ export default function AdminDayPlan() {
       {activeTab === 'history' && (
         <div className="space-y-3">
           {publishedDates.length === 0 ? (
-            <div className="card text-center py-10 text-gray-400">История пуста</div>
+            <div className="card text-center py-9 text-gray-400">История пуста</div>
           ) : (
             publishedDates.map(plan => (
-              <div key={plan.id} className="card p-4">
+              <div key={plan.id} className="card p-3">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-semibold">{format(new Date(plan.date), 'd MMMM yyyy (EEEE)', { locale: ru })}</span>
                   <span className="badge-green text-xs">Опубликован</span>
                 </div>
                 <DayInfoPreview theme={plan.theme} dutyTeams={plan.dutyTeams} reminders={plan.reminders} />
-                <div className="space-y-1 mt-3">
+                <div className="space-y-3 mt-3">
                   {[...fixedBlocks.map(b => ({ ...b, isFixed: true })), ...(plan.blocks || [])]
                     .sort((a, b) => a.time.localeCompare(b.time))
                     .map((block, i) => {
                       const bgValue = block.brigadeGroup || 'all'
                       const bgLabel = BRIGADE_GROUPS.find(g => g.value === bgValue)?.label
                       return (
-                        <div key={i} className="flex items-center gap-2 text-sm py-1">
+                        <div key={i} className="flex items-center gap-3 text-sm py-3">
                           <span className="font-mono text-blue-600 w-12">{block.time}</span>
                           <span className="text-gray-700 flex-1">{block.title}</span>
                           {bgValue !== 'all' && <span className="badge-yellow text-xs">{bgLabel}</span>}
@@ -413,9 +413,9 @@ export function DayInfoPreview({ theme, dutyTeams, reminders }) {
   const hasAny = theme || dutyTeams || (reminders && reminders.length > 0)
   if (!hasAny) return null
   return (
-    <div className="space-y-2 mb-1">
+    <div className="space-y-3 mb-3">
       {theme && (
-        <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">
+        <div className="flex items-center gap-3 bg-blue-50 border border-blue-200 rounded-lg px-3 py-3">
           <Star className="w-4 h-4 text-blue-600 flex-shrink-0" />
           <div>
             <span className="text-xs text-blue-500 font-medium">Тематика дня</span>
@@ -424,7 +424,7 @@ export function DayInfoPreview({ theme, dutyTeams, reminders }) {
         </div>
       )}
       {dutyTeams && (
-        <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+        <div className="flex items-center gap-3 bg-green-50 border border-green-200 rounded-lg px-3 py-3">
           <Users className="w-4 h-4 text-green-600 flex-shrink-0" />
           <div>
             <span className="text-xs text-green-500 font-medium">Дежурные команды</span>
@@ -433,15 +433,15 @@ export function DayInfoPreview({ theme, dutyTeams, reminders }) {
         </div>
       )}
       {reminders && reminders.length > 0 && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg px-3 py-2">
-          <div className="flex items-center gap-1.5 mb-1">
+        <div className="bg-yellow-50 border border-yellow-200 rounded-lg px-3 py-3">
+          <div className="flex items-center gap-3 mb-3">
             <Bell className="w-4 h-4 text-yellow-600" />
             <span className="text-xs text-yellow-600 font-medium">Важные напоминания</span>
           </div>
-          <ul className="space-y-0.5">
+          <ul className="space-y-3">
             {reminders.map((r, i) => (
-              <li key={i} className="text-sm text-yellow-800 flex items-start gap-1.5">
-                <span className="text-yellow-500 mt-0.5">•</span>{r}
+              <li key={i} className="text-sm text-yellow-800 flex items-start gap-3">
+                <span className="text-yellow-500 mt-3">•</span>{r}
               </li>
             ))}
           </ul>

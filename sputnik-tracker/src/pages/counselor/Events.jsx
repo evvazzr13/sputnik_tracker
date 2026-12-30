@@ -70,18 +70,18 @@ export default function CounselorEvents() {
     finally { setSaving(null) }
   }
 
-  if (loading) return <div className="text-center py-16 text-gray-400">Загрузка...</div>
+  if (loading) return <div className="text-center py-15 text-gray-400">Загрузка...</div>
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Мероприятия</h1>
-        <p className="text-gray-500 mt-1">Команда №{teamNumber} — внесите название вашего номера</p>
+        <p className="text-gray-500 mt-3">Команда №{teamNumber} — внесите название вашего номера</p>
       </div>
 
       {events.length === 0 ? (
         <div className="card text-center py-12 text-gray-400">
-          <Star className="w-10 h-10 mx-auto mb-2 opacity-40" />
+          <Star className="w-10 h-10 mx-auto mb-3 opacity-40" />
           <p>Мероприятия пока не добавлены администрацией</p>
         </div>
       ) : (
@@ -90,20 +90,20 @@ export default function CounselorEvents() {
           const isSaved = savedId === event.id
           return (
             <div key={event.id} className="card">
-              <div className="flex items-start gap-3 mb-4">
-                <Star className="w-5 h-5 text-yellow-500 flex-shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 mb-3">
+                <Star className="w-5 h-5 text-yellow-500 flex-shrink-0 mt-3" />
                 <div>
                   <h2 className="font-semibold text-lg">{event.name}</h2>
-                  {event.description && <p className="text-gray-500 text-sm mt-1">{event.description}</p>}
+                  {event.description && <p className="text-gray-500 text-sm mt-3">{event.description}</p>}
                 </div>
                 {submitted && <span className="ml-auto badge-green text-xs flex-shrink-0">Подано</span>}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 mb-3">
                   Название номера команды №{teamNumber}
                 </label>
-                <div className="flex gap-2">
+                <div className="flex gap-3">
                   <input
                     type="text"
                     className="input"
@@ -115,14 +115,14 @@ export default function CounselorEvents() {
                   <button
                     onClick={() => saveSubmission(event.id)}
                     disabled={saving === event.id || !drafts[event.id]?.trim()}
-                    className="btn-primary flex items-center gap-2 flex-shrink-0"
+                    className="btn-primary flex items-center gap-3 flex-shrink-0"
                   >
                     <Save className="w-4 h-4" />
                     {saving === event.id ? 'Сохраняем...' : submitted ? 'Обновить' : 'Сохранить'}
                   </button>
                 </div>
                 {isSaved && (
-                  <div className="flex items-center gap-1.5 text-green-600 text-sm mt-2">
+                  <div className="flex items-center gap-3 text-green-600 text-sm mt-3">
                     <CheckCircle className="w-4 h-4" /> Сохранено
                   </div>
                 )}

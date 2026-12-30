@@ -156,7 +156,7 @@ export default function AdminTeams() {
     return counselors.filter(c => !assigned.includes(c.id))
   }
 
-  if (loading) return <div className="text-center py-16 text-gray-400">Загрузка...</div>
+  if (loading) return <div className="text-center py-15 text-gray-400">Загрузка...</div>
 
   return (
     <div className="space-y-6">
@@ -165,7 +165,7 @@ export default function AdminTeams() {
       {/* Add team */}
       <div className="card">
         <h2 className="font-semibold mb-3">Добавить команду</h2>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <input
             type="number"
             min="1"
@@ -175,7 +175,7 @@ export default function AdminTeams() {
             placeholder="Номер команды"
             onKeyDown={e => e.key === 'Enter' && addTeam()}
           />
-          <button onClick={addTeam} className="btn-primary flex items-center gap-1">
+          <button onClick={addTeam} className="btn-primary flex items-center gap-3">
             <Plus className="w-4 h-4" /> Создать
           </button>
         </div>
@@ -183,12 +183,12 @@ export default function AdminTeams() {
 
       {/* Teams list */}
       {teams.length === 0 ? (
-        <div className="card text-center py-10 text-gray-400">
-          <Users className="w-10 h-10 mx-auto mb-2 opacity-40" />
+        <div className="card text-center py-9 text-gray-400">
+          <Users className="w-10 h-10 mx-auto mb-3 opacity-40" />
           Команды не созданы
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {teams.map(team => {
             const teamCounselorIds = getTeamCounselorIds(team)
             const available = getAvailableCounselors(team.id)
@@ -198,28 +198,28 @@ export default function AdminTeams() {
               <div key={team.id} className="card">
                 <div className="flex items-center justify-between mb-3">
                   {editing === team.id ? (
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3">
                       <span className="text-sm text-gray-500">Команда №</span>
                       <input
                         type="number"
-                        className="input w-24 text-sm py-1"
+                        className="input w-24 text-sm py-3"
                         value={editNumber}
                         onChange={e => setEditNumber(e.target.value)}
                         autoFocus
                       />
-                      <button onClick={() => saveEdit(team.id)} className="text-green-600 hover:text-green-700 p-1">
+                      <button onClick={() => saveEdit(team.id)} className="text-green-600 hover:text-green-700 p-3">
                         <Save className="w-4 h-4" />
                       </button>
-                      <button onClick={() => setEditing(null)} className="text-gray-400 hover:text-gray-600 p-1">
+                      <button onClick={() => setEditing(null)} className="text-gray-400 hover:text-gray-600 p-3">
                         <X className="w-4 h-4" />
                       </button>
                     </div>
                   ) : (
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3">
                       <h3 className="font-bold text-lg">Команда №{team.number}</h3>
                       <button
                         onClick={() => { setEditing(team.id); setEditNumber(team.number) }}
-                        className="text-gray-300 hover:text-gray-500 p-0.5"
+                        className="text-gray-300 hover:text-gray-500 p-3"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
@@ -229,7 +229,7 @@ export default function AdminTeams() {
                     <span className="text-sm text-gray-500">{childCounts[team.id] || 0} детей</span>
                     <button
                       onClick={() => deleteTeam(team.id)}
-                      className="p-1 text-gray-300 hover:text-red-500 transition-colors"
+                      className="p-3 text-gray-300 hover:text-red-500 transition-colors"
                       title="Удалить команду"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -238,7 +238,7 @@ export default function AdminTeams() {
                 </div>
 
                 {/* Assigned counselors */}
-                <div className="space-y-2 mb-3">
+                <div className="space-y-3 mb-3">
                   <div className="text-sm font-medium text-gray-600">
                     Вожатые ({teamCounselorIds.length}/4):
                   </div>
@@ -246,11 +246,11 @@ export default function AdminTeams() {
                     <div className="text-sm text-gray-400 italic">Вожатые не назначены</div>
                   ) : (
                     teamCounselorIds.map(id => (
-                      <div key={id} className="flex items-center justify-between bg-blue-50 rounded-lg px-3 py-2">
+                      <div key={id} className="flex items-center justify-between bg-blue-50 rounded-lg px-3 py-3">
                         <span className="text-sm font-medium text-blue-800">{getCounselorName(id)}</span>
                         <button
                           onClick={() => removeCounselorFromTeam(team.id, id)}
-                          className="text-blue-300 hover:text-red-500 transition-colors p-0.5"
+                          className="text-blue-300 hover:text-red-500 transition-colors p-3"
                           title="Убрать из команды"
                         >
                           <X className="w-4 h-4" />
@@ -263,7 +263,7 @@ export default function AdminTeams() {
                 {/* Add counselor */}
                 {teamCounselorIds.length < 4 && (
                   isAssigning ? (
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3">
                       <select
                         className="input text-sm"
                         value={selectedCounselor}
@@ -278,13 +278,13 @@ export default function AdminTeams() {
                       <button
                         onClick={() => addCounselorToTeam(team.id, selectedCounselor)}
                         disabled={!selectedCounselor || saving}
-                        className="btn-primary text-sm px-3 py-2 flex-shrink-0"
+                        className="btn-primary text-sm px-3 py-3 flex-shrink-0"
                       >
                         {saving ? '...' : 'Назначить'}
                       </button>
                       <button
                         onClick={() => { setAssigningTo(null); setSelectedCounselor('') }}
-                        className="btn-secondary text-sm px-3 py-2 flex-shrink-0"
+                        className="btn-secondary text-sm px-3 py-3 flex-shrink-0"
                       >
                         Отмена
                       </button>
@@ -292,7 +292,7 @@ export default function AdminTeams() {
                   ) : (
                     <button
                       onClick={() => { setAssigningTo(team.id); setSelectedCounselor('') }}
-                      className="flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-700 font-medium"
+                      className="flex items-center gap-3 text-sm text-blue-600 hover:text-blue-700 font-medium"
                     >
                       <UserPlus className="w-4 h-4" /> Добавить вожатого
                     </button>

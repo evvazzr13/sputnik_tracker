@@ -111,13 +111,13 @@ export default function AdminReports() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between flex-wrap gap-4">
+      <div className="flex items-center justify-between flex-wrap gap-3">
         <h1 className="text-2xl font-bold">Отчёты по посещаемости</h1>
-        <div className="flex items-center gap-2 flex-wrap">
-          <button onClick={handleExportDocx} disabled={reportData.length === 0} className="btn-secondary flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-3 flex-wrap">
+          <button onClick={handleExportDocx} disabled={reportData.length === 0} className="btn-secondary flex items-center gap-3 text-sm">
             <FileDown className="w-4 h-4" /> Скачать Word
           </button>
-          <button onClick={handleExportPdf} disabled={reportData.length === 0} className="btn-primary flex items-center gap-2 text-sm">
+          <button onClick={handleExportPdf} disabled={reportData.length === 0} className="btn-primary flex items-center gap-3 text-sm">
             <FileDown className="w-4 h-4" /> Скачать PDF
           </button>
         </div>
@@ -125,8 +125,8 @@ export default function AdminReports() {
 
       {/* Date selector */}
       <div className="card">
-        <div className="flex items-center gap-4 flex-wrap">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-3">
             <Calendar className="w-5 h-5 text-blue-600" />
             <label className="font-medium text-sm">Дата отчёта:</label>
           </div>
@@ -137,13 +137,13 @@ export default function AdminReports() {
             onChange={e => setSelectedDate(e.target.value)}
           />
           {availableDates.length > 0 && (
-            <div className="flex gap-2 flex-wrap">
+            <div className="flex gap-3 flex-wrap">
               <span className="text-sm text-gray-500">Быстрый выбор:</span>
               {availableDates.slice(0, 7).map(d => (
                 <button
                   key={d}
                   onClick={() => setSelectedDate(d)}
-                  className={`text-xs px-2 py-1 rounded-full transition-colors
+                  className={`text-xs px-3 py-3 rounded-full transition-colors
                     ${selectedDate === d ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
                 >
                   {format(parseISO(d), 'd MMM', { locale: ru })}
@@ -156,30 +156,30 @@ export default function AdminReports() {
 
       {/* Report table */}
       <div className="card p-0 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100">
+        <div className="px-6 py-3 border-b border-gray-100">
           <h2 className="font-semibold">Отчёт за {formatDateLabel(selectedDate)}</h2>
         </div>
         {loading ? (
-          <div className="text-center py-10 text-gray-400">Загрузка...</div>
+          <div className="text-center py-9 text-gray-400">Загрузка...</div>
         ) : reportData.length === 0 ? (
-          <div className="text-center py-10 text-gray-400">Данные за выбранную дату отсутствуют</div>
+          <div className="text-center py-9 text-gray-400">Данные за выбранную дату отсутствуют</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
                   <th className="text-left px-6 py-3 font-medium text-gray-600" rowSpan={2}>Команда</th>
-                  <th className="text-center px-2 py-2 font-medium text-pink-600 border-l border-gray-200" colSpan={2}>Девочки</th>
-                  <th className="text-center px-2 py-2 font-medium text-blue-600 border-l border-gray-200" colSpan={2}>Мальчики</th>
-                  <th className="text-center px-4 py-2 font-medium text-gray-600 border-l border-gray-200" rowSpan={2}>Всего</th>
-                  <th className="text-center px-4 py-2 font-medium text-green-600 border-l border-gray-200" rowSpan={2}>Присутств.</th>
-                  <th className="text-center px-4 py-2 font-medium text-red-500 border-l border-gray-200" rowSpan={2}>Отсутств.</th>
+                  <th className="text-center px-3 py-3 font-medium text-pink-600 border-l border-gray-200" colSpan={2}>Девочки</th>
+                  <th className="text-center px-3 py-3 font-medium text-blue-600 border-l border-gray-200" colSpan={2}>Мальчики</th>
+                  <th className="text-center px-3 py-3 font-medium text-gray-600 border-l border-gray-200" rowSpan={2}>Всего</th>
+                  <th className="text-center px-3 py-3 font-medium text-green-600 border-l border-gray-200" rowSpan={2}>Присутств.</th>
+                  <th className="text-center px-3 py-3 font-medium text-red-500 border-l border-gray-200" rowSpan={2}>Отсутств.</th>
                 </tr>
                 <tr>
-                  <th className="text-center px-2 pb-2 text-xs font-medium text-gray-500 border-l border-gray-200">Всего</th>
-                  <th className="text-center px-2 pb-2 text-xs font-medium text-red-400">Отсутств.</th>
-                  <th className="text-center px-2 pb-2 text-xs font-medium text-gray-500 border-l border-gray-200">Всего</th>
-                  <th className="text-center px-2 pb-2 text-xs font-medium text-red-400">Отсутств.</th>
+                  <th className="text-center px-3 pb-3 text-xs font-medium text-gray-500 border-l border-gray-200">Всего</th>
+                  <th className="text-center px-3 pb-3 text-xs font-medium text-red-400">Отсутств.</th>
+                  <th className="text-center px-3 pb-3 text-xs font-medium text-gray-500 border-l border-gray-200">Всего</th>
+                  <th className="text-center px-3 pb-3 text-xs font-medium text-red-400">Отсутств.</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
@@ -187,28 +187,28 @@ export default function AdminReports() {
                   <>
                     <tr key={t.teamId} className="hover:bg-gray-50">
                       <td className="px-6 py-3 font-semibold">Команда №{t.number}</td>
-                      <td className="text-center px-2 py-3 text-pink-600 border-l border-gray-100">{t.totalGirls}</td>
-                      <td className="text-center px-2 py-3">
+                      <td className="text-center px-3 py-3 text-pink-600 border-l border-gray-100">{t.totalGirls}</td>
+                      <td className="text-center px-3 py-3">
                         {t.absentGirls > 0 ? <span className="badge-red">{t.absentGirls}</span> : <span className="text-gray-300">—</span>}
                       </td>
-                      <td className="text-center px-2 py-3 text-blue-600 border-l border-gray-100">{t.totalBoys}</td>
-                      <td className="text-center px-2 py-3">
+                      <td className="text-center px-3 py-3 text-blue-600 border-l border-gray-100">{t.totalBoys}</td>
+                      <td className="text-center px-3 py-3">
                         {t.absentBoys > 0 ? <span className="badge-red">{t.absentBoys}</span> : <span className="text-gray-300">—</span>}
                       </td>
-                      <td className="text-center px-4 py-3 font-medium border-l border-gray-100">{t.total}</td>
-                      <td className="text-center px-4 py-3 border-l border-gray-100">
+                      <td className="text-center px-3 py-3 font-medium border-l border-gray-100">{t.total}</td>
+                      <td className="text-center px-3 py-3 border-l border-gray-100">
                         <span className="badge-green">{t.total - t.absent}</span>
                       </td>
-                      <td className="text-center px-4 py-3 border-l border-gray-100">
+                      <td className="text-center px-3 py-3 border-l border-gray-100">
                         {t.absent > 0 ? <span className="badge-red">{t.absent}</span> : <span className="text-gray-300">0</span>}
                       </td>
                     </tr>
                     {t.absentChildren.length > 0 && (
                       <tr key={`${t.teamId}-absent`} className="bg-red-50">
-                        <td colSpan={8} className="px-6 pb-2 pt-0">
-                          <div className="text-xs text-red-600 flex flex-wrap gap-2">
+                        <td colSpan={8} className="px-6 pb-3 pt-0">
+                          <div className="text-xs text-red-600 flex flex-wrap gap-3">
                             {t.absentChildren.map((c, i) => (
-                              <span key={i} className="inline-flex items-center gap-1">
+                              <span key={i} className="inline-flex items-center gap-3">
                                 <span>{c.name}</span>
                                 <span className="text-red-400">({c.reason})</span>
                                 {i < t.absentChildren.length - 1 && <span className="text-red-300">·</span>}
@@ -224,13 +224,13 @@ export default function AdminReports() {
               <tfoot className="bg-gray-100 border-t-2 border-gray-300 font-semibold">
                 <tr>
                   <td className="px-6 py-3">ИТОГО</td>
-                  <td className="text-center px-2 py-3 text-pink-600 border-l border-gray-200">{totals.totalGirls}</td>
-                  <td className="text-center px-2 py-3 text-red-500">{totals.absentGirls}</td>
-                  <td className="text-center px-2 py-3 text-blue-600 border-l border-gray-200">{totals.totalBoys}</td>
-                  <td className="text-center px-2 py-3 text-red-500">{totals.absentBoys}</td>
-                  <td className="text-center px-4 py-3 border-l border-gray-200">{totals.total}</td>
-                  <td className="text-center px-4 py-3 border-l border-gray-200 text-green-700">{totals.total - totals.absent}</td>
-                  <td className="text-center px-4 py-3 border-l border-gray-200 text-red-600">{totals.absent}</td>
+                  <td className="text-center px-3 py-3 text-pink-600 border-l border-gray-200">{totals.totalGirls}</td>
+                  <td className="text-center px-3 py-3 text-red-500">{totals.absentGirls}</td>
+                  <td className="text-center px-3 py-3 text-blue-600 border-l border-gray-200">{totals.totalBoys}</td>
+                  <td className="text-center px-3 py-3 text-red-500">{totals.absentBoys}</td>
+                  <td className="text-center px-3 py-3 border-l border-gray-200">{totals.total}</td>
+                  <td className="text-center px-3 py-3 border-l border-gray-200 text-green-700">{totals.total - totals.absent}</td>
+                  <td className="text-center px-3 py-3 border-l border-gray-200 text-red-600">{totals.absent}</td>
                 </tr>
               </tfoot>
             </table>

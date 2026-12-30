@@ -51,18 +51,18 @@ export default function ScheduleHistory() {
     catch { return dateStr }
   }
 
-  if (loading) return <div className="text-center py-16 text-gray-400">Загрузка...</div>
+  if (loading) return <div className="text-center py-15 text-gray-400">Загрузка...</div>
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <div>
         <h1 className="text-2xl font-bold">История планов дня</h1>
-        <p className="text-gray-500 mt-1">Опубликованные планы за всю смену</p>
+        <p className="text-gray-500 mt-3">Опубликованные планы за всю смену</p>
       </div>
 
       {plans.length === 0 ? (
         <div className="card text-center py-12 text-gray-400">
-          <Calendar className="w-10 h-10 mx-auto mb-2 opacity-40" />
+          <Calendar className="w-10 h-10 mx-auto mb-3 opacity-40" />
           <p>Планы ещё не публиковались</p>
         </div>
       ) : (
@@ -72,28 +72,28 @@ export default function ScheduleHistory() {
           const today = format(new Date(), 'yyyy-MM-dd')
           return (
             <div key={plan.id} className="card p-0 overflow-hidden">
-              <button className="w-full flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors"
+              <button className="w-full flex items-center justify-between px-6 py-3 hover:bg-gray-50 transition-colors"
                 onClick={() => setExpanded(isOpen ? null : plan.id)}>
                 <div className="flex items-center gap-3">
                   <Calendar className="w-5 h-5 text-blue-600 flex-shrink-0" />
                   <div className="text-left">
                     <span className="font-semibold">{formatDate(plan.id)}</span>
-                    {plan.id === today && <span className="ml-2 badge-blue">Сегодня</span>}
+                    {plan.id === today && <span className="ml-3 badge-blue">Сегодня</span>}
                   </div>
                 </div>
-                <div className="flex items-center gap-2 text-gray-400 text-sm">
+                <div className="flex items-center gap-3 text-gray-400 text-sm">
                   <span>{blocks.length} событий</span>
                   {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </div>
               </button>
               {isOpen && (
-                <div className="border-t border-gray-100 px-6 pb-4 pt-3">
+                <div className="border-t border-gray-100 px-6 pb-3 pt-3">
                   <DayInfoPreview theme={plan.theme} dutyTeams={plan.dutyTeams} reminders={plan.reminders} />
-                  <div className="space-y-1 mt-2">
+                  <div className="space-y-3 mt-3">
                     {blocks.map((block, i) => {
                       const brigLabel = getBrigadeLabel(block.brigadeGroup)
                       return (
-                        <div key={block.id || i} className="flex items-start gap-3 py-1.5">
+                        <div key={block.id || i} className="flex items-start gap-3 py-3">
                           <span className="text-sm font-mono text-blue-700 font-semibold w-12 flex-shrink-0">{block.time}</span>
                           <span className="text-gray-800 text-sm flex-1">{block.title}</span>
                           {brigLabel && <span className="ml-auto badge-yellow text-xs flex-shrink-0">{brigLabel}</span>}

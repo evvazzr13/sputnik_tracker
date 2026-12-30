@@ -63,33 +63,33 @@ export default function Archive() {
 
       {completedSeasons.length === 0 ? (
         <div className="card text-center py-12 text-gray-400">
-          <ArchiveIcon className="w-10 h-10 mx-auto mb-2 opacity-40" />
+          <ArchiveIcon className="w-10 h-10 mx-auto mb-3 opacity-40" />
           <p>Завершённых смен пока нет</p>
         </div>
       ) : (
-        <div className="grid sm:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-3 gap-3">
           {completedSeasons.map(season => (
             <button key={season.id} onClick={() => loadArchive(season)}
-              className={`card text-left hover:shadow-md transition-shadow p-4
+              className={`card text-left hover:shadow-md transition-shadow p-3
                 ${selectedSeason?.id === season.id ? 'ring-2 ring-blue-500' : ''}`}>
               <div className="font-bold text-lg">Смена №{season.number}</div>
-              <div className="text-sm text-gray-500 mt-1">{season.startDate} — {season.endDate}</div>
-              <div className="badge-gray mt-2 text-xs inline-block">Завершена</div>
+              <div className="text-sm text-gray-500 mt-3">{season.startDate} — {season.endDate}</div>
+              <div className="badge-gray mt-3 text-xs inline-block">Завершена</div>
             </button>
           ))}
         </div>
       )}
 
-      {loading && <div className="text-center py-8 text-gray-400">Загрузка архива...</div>}
+      {loading && <div className="text-center py-9 text-gray-400">Загрузка архива...</div>}
 
       {data && selectedSeason && !loading && (
-        <div className="space-y-4">
+        <div className="space-y-3">
           <h2 className="text-lg font-semibold">
             Смена №{selectedSeason.number}: {selectedSeason.startDate} — {selectedSeason.endDate}
           </h2>
 
           {/* Plans count */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-3 gap-3">
             <div className="card text-center py-3">
               <div className="text-2xl font-bold">{teamGroups.length}</div>
               <div className="text-xs text-gray-500">Команд</div>
@@ -108,7 +108,7 @@ export default function Archive() {
           <div className="space-y-3">
             {teamGroups.map(team => (
               <div key={team.teamId} className="card p-0 overflow-hidden">
-                <button className="w-full flex items-center justify-between px-5 py-3 hover:bg-gray-50"
+                <button className="w-full flex items-center justify-between px-6 py-3 hover:bg-gray-50"
                   onClick={() => setExpandedTeam(expandedTeam === team.teamId ? null : team.teamId)}>
                   <div className="flex items-center gap-3">
                     <Users className="w-5 h-5 text-blue-600" />
@@ -121,14 +121,14 @@ export default function Archive() {
                   </div>
                 </button>
                 {expandedTeam === team.teamId && (
-                  <div className="border-t border-gray-100 px-5 pb-4 pt-3">
+                  <div className="border-t border-gray-100 px-6 pb-3 pt-3">
                     <div className="mb-3">
-                      <div className="text-xs font-medium text-gray-500 mb-1">Вожатые:</div>
+                      <div className="text-xs font-medium text-gray-500 mb-3">Вожатые:</div>
                       {team.counselors.map(c => <div key={c.userId} className="text-sm">{c.fullName}</div>)}
                     </div>
                     {team.children.length > 0 && (
                       <div>
-                        <div className="text-xs font-medium text-gray-500 mb-1">Дети ({team.children.length}):</div>
+                        <div className="text-xs font-medium text-gray-500 mb-3">Дети ({team.children.length}):</div>
                         <div className="text-sm text-gray-600 columns-2">
                           {team.children.map(c => <div key={c.id}>{c.name}</div>)}
                         </div>
