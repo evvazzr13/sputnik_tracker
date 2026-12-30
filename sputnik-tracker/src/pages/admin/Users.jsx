@@ -71,7 +71,7 @@ export default function AdminUsers() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Пользователи</h1>
         <button onClick={() => setShowForm(!showForm)} className="btn-primary flex items-center gap-3">
           <Plus className="w-4 h-4" /> Добавить администратора
@@ -119,7 +119,8 @@ export default function AdminUsers() {
           <Shield className="w-5 h-5 text-blue-600" />
           <h2 className="font-semibold">Администрация ({admins.length})</h2>
         </div>
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[600px] text-sm">
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr>
               <th className="text-left px-6 py-3 font-medium text-gray-600">ФИО</th>
@@ -137,6 +138,7 @@ export default function AdminUsers() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Counselors */}
@@ -145,7 +147,8 @@ export default function AdminUsers() {
           <UserCircle className="w-5 h-5 text-green-600" />
           <h2 className="font-semibold">Вожатые ({counselors.length})</h2>
         </div>
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[600px] text-sm">
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr>
               <th className="text-left px-6 py-3 font-medium text-gray-600">ФИО</th>
@@ -170,6 +173,7 @@ export default function AdminUsers() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   )
