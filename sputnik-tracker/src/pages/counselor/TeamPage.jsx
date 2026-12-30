@@ -141,7 +141,7 @@ export default function TeamPage() {
         <p className="text-gray-500 mt-3">Посещаемость на {todayLabel}</p>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 min-[480px]:grid-cols-3 gap-3">
         <div className="card text-center py-3"><div className="text-3xl font-bold text-gray-800">{children.length}</div><div className="text-sm text-gray-500 mt-3">Всего</div></div>
         <div className="card text-center py-3"><div className="text-3xl font-bold text-green-600">{presentCount}</div><div className="text-sm text-gray-500 mt-3">Присутствуют</div></div>
         <div className="card text-center py-3"><div className="text-3xl font-bold text-red-500">{absentCount}</div><div className="text-sm text-gray-500 mt-3">Отсутствуют</div></div>

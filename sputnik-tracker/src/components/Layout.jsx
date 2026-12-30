@@ -129,7 +129,7 @@ export default function Layout({ children }) {
         <div className="mx-auto flex max-w-lg items-center justify-around">
           {links.slice(0, 5).map(({ to, label, icon: Icon }) => (
             <Link key={to} to={to} className={`flex min-w-0 flex-1 flex-col items-center gap-0 rounded-xl px-0 py-3 text-[10px] font-bold ${isActivePath(location.pathname, to) ? 'bg-[#e0f5ef] text-[#3b728e]' : 'text-[#80958c]'}`}>
-              <Icon className="h-4 w-4" />{label}
+              <Icon className="h-4 w-4 shrink-0" /><span className="max-w-full break-words text-center leading-3 [overflow-wrap:anywhere]">{label}</span>
             </Link>
           ))}
         </div>
